@@ -82,18 +82,22 @@ export function RegisterForm() {
   }
 
   return (
-    <Card className="border-border bg-card">
+    <Card className="border-[#E4E4E0] bg-white">
       <CardHeader className="space-y-2">
-        <div className="flex items-center gap-2">
-          <div className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+        <div className="flex items-center gap-2.5">
+          <div className="flex size-8 items-center justify-center rounded-lg bg-[#0F4C3A] text-white">
             <Receipt className="size-4" />
           </div>
-          <span className="text-sm font-semibold tracking-tight text-foreground">
+          <span className="text-sm font-bold tracking-tight text-[#111827]">
             {tCommon("appName")}
           </span>
         </div>
-        <CardTitle className="text-xl">{tAuth("registerTitle")}</CardTitle>
-        <CardDescription>{tAuth("registerSubtitle")}</CardDescription>
+        <CardTitle className="text-xl font-bold text-[#111827]">
+          {tAuth("registerTitle")}
+        </CardTitle>
+        <CardDescription className="text-[#52525B]">
+          {tAuth("registerSubtitle")}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -174,7 +178,12 @@ export function RegisterForm() {
             ) : null}
           </div>
 
-          <Button type="submit" className="w-full" size="lg" disabled={isPending}>
+          <Button
+            type="submit"
+            className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white transition-colors hover:bg-[#0B3B2D]"
+            size="lg"
+            disabled={isPending}
+          >
             {isPending ? (
               <>
                 <Loader2 className="mr-2 size-4 animate-spin" />

@@ -20,11 +20,11 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border bg-card p-8 text-center",
+        "flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[#E4E4E0] bg-white p-8 text-center",
         className
       )}
     >
-      <div className="flex size-10 items-center justify-center rounded-md border border-border bg-muted text-muted-foreground">
+      <div className="flex size-10 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600">
         <Icon className="size-5" />
       </div>
       <div className="space-y-1">

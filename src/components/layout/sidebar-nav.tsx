@@ -1,14 +1,16 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import {
   LayoutDashboard,
   Package,
   PlusCircle,
   Receipt,
-  Settings,
   Users,
   type LucideIcon,
 } from "lucide-react";
+import { GlassIcon, type GlassIconName } from "@/components/shared/glass-icon";
+import { SNAPPY_SPRING } from "@/components/shared/motion";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +19,7 @@ export interface NavItem {
   label: string;
   shortLabel: string;
   icon: LucideIcon;
+  glassIcon: GlassIconName;
   isPrimaryAction?: boolean;
 }
 
@@ -26,12 +29,14 @@ export const PRIMARY_NAV_ITEMS: ReadonlyArray<NavItem> = [
     label: "Dashboard",
     shortLabel: "Home",
     icon: LayoutDashboard,
+    glassIcon: "house",
   },
   {
     href: "/billing/new",
     label: "New Bill",
     shortLabel: "New Bill",
     icon: PlusCircle,
+    glassIcon: "plus-circle",
     isPrimaryAction: true,
   },
   {
@@ -39,18 +44,21 @@ export const PRIMARY_NAV_ITEMS: ReadonlyArray<NavItem> = [
     label: "Bills",
     shortLabel: "Bills",
     icon: Receipt,
+    glassIcon: "receipt",
   },
   {
     href: "/products",
     label: "Products",
     shortLabel: "Products",
     icon: Package,
+    glassIcon: "package",
   },
   {
     href: "/customers",
     label: "Customers",
     shortLabel: "Customers",
     icon: Users,
+    glassIcon: "users",
   },
 ];
 
@@ -67,55 +75,95 @@ export function isNavItemActive(pathname: string, href: string): boolean {
 export function SidebarNav() {
   const pathname = usePathname();
   const isSettingsActive = isNavItemActive(pathname, "/settings");
+  const prefersReduced = useReducedMotion();
 
   return (
-    <aside className="hidden md:flex md:w-64 md:shrink-0 md:flex-col border-r border-border bg-card">
-      <div className="flex h-16 items-center gap-2.5 border-b border-border px-6">
-        <div className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+    <aside className="hidden md:flex md:w-64 md:shrink-0 md:flex-col border-r border-[#E4E4E0] bg-white">
+      <div className="flex h-16 items-center gap-2.5 border-b border-[#E4E4E0] px-5">
+        <div className="flex size-8 items-center justify-center rounded-lg bg-[#0F4C3A] text-white">
           <Receipt className="size-4" />
         </div>
-        <span className="text-lg font-semibold tracking-tight text-foreground">
+        <span className="text-lg font-bold tracking-tight text-[#111827]">
           Billzy
         </span>
       </div>
 
       <nav className="flex-1 space-y-1 p-3" aria-label="Primary navigation">
         {PRIMARY_NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
           const active = isNavItemActive(pathname, item.href);
+
+          if (item.isPrimaryAction) {
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "mb-2 flex min-h-10 items-center gap-2.5 rounded-lg bg-[#0F4C3A] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0B3B2D]",
+                  active ? "ring-2 ring-[#0F4C3A]/30 ring-offset-1" : ""
+                )}
+              >
+                <PlusCircle className="size-4 shrink-0" />
+                <span>{item.label}</span>
+              </Link>
+            );
+          }
 
           return (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+                "relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                 active
-                  ? "bg-primary text-primary-foreground"
-                  : item.isPrimaryAction
-                    ? "border border-border bg-background text-foreground hover:bg-muted"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  ? "font-semibold text-[#0F4C3A]"
+                  : "text-[#52525B] hover:bg-zinc-100 hover:text-[#111827]"
               )}
             >
-              <Icon className="size-4 shrink-0" />
-              <span>{item.label}</span>
+              {active ? (
+                <motion.span
+                  layoutId="sidebar-active-pill"
+                  transition={prefersReduced ? { duration: 0 } : SNAPPY_SPRING}
+                  className="absolute inset-0 rounded-lg bg-[#ECF5F2]"
+                />
+              ) : null}
+              <GlassIcon
+                name={item.glassIcon}
+                tone={active ? "emerald" : "neutral"}
+                weight={active ? "fill" : "regular"}
+                size="sm"
+                className="relative z-10 bg-transparent"
+              />
+              <span className="relative z-10">{item.label}</span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="border-t border-border p-3">
+      <div className="border-t border-[#E4E4E0] p-3">
         <Link
           href="/settings"
           className={cn(
-            "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+            "relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
             isSettingsActive
-              ? "bg-primary text-primary-foreground"
-              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              ? "font-semibold text-[#0F4C3A]"
+              : "text-[#52525B] hover:bg-zinc-100 hover:text-[#111827]"
           )}
         >
-          <Settings className="size-4 shrink-0" />
-          <span>Settings</span>
+          {isSettingsActive ? (
+            <motion.span
+              layoutId="sidebar-active-pill"
+              transition={prefersReduced ? { duration: 0 } : SNAPPY_SPRING}
+              className="absolute inset-0 rounded-lg bg-[#ECF5F2]"
+            />
+          ) : null}
+          <GlassIcon
+            name="gear"
+            tone={isSettingsActive ? "emerald" : "neutral"}
+            weight={isSettingsActive ? "fill" : "regular"}
+            size="sm"
+            className="relative z-10 bg-transparent"
+          />
+          <span className="relative z-10">Settings</span>
         </Link>
       </div>
     </aside>

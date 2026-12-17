@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Pencil, Plus, Receipt, Search, Users } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
+import { PageTransition } from "@/components/shared/motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -67,18 +68,21 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
   }
 
   return (
-    <div className="space-y-6">
+    <PageTransition className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
             Customers
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-[#52525B]">
             Manage your customer directory and view past bills.
           </p>
         </div>
 
-        <Button onClick={handleOpenCreate} className="w-full sm:w-auto">
+        <Button
+          onClick={handleOpenCreate}
+          className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3B2D] sm:min-h-9 sm:w-auto"
+        >
           <Plus className="mr-2 size-4" />
           Add Customer
         </Button>
@@ -117,22 +121,27 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
       ) : (
         <>
           {/* Desktop Table */}
-          <div className="hidden rounded-lg border border-border bg-card md:block">
+          <div className="hidden overflow-hidden rounded-xl border border-[#E4E4E0] bg-white md:block">
             <Table>
               <TableHeader>
-                <TableRow>
-                  <TableHead>Customer Name</TableHead>
-                  <TableHead>Mobile Number</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
+                <TableRow className="border-[#E4E4E0] bg-zinc-50/70 hover:bg-zinc-50/70">
+                  <TableHead className="text-[#52525B]">Customer Name</TableHead>
+                  <TableHead className="text-[#52525B]">Mobile Number</TableHead>
+                  <TableHead className="text-right text-[#52525B]">
+                    Actions
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filteredCustomers.map((customer) => (
-                  <TableRow key={customer.id}>
-                    <TableCell className="font-medium text-foreground">
+                  <TableRow
+                    key={customer.id}
+                    className="border-[#E4E4E0] hover:bg-zinc-50"
+                  >
+                    <TableCell className="font-medium text-[#111827]">
                       {customer.name}
                     </TableCell>
-                    <TableCell className="text-muted-foreground tabular-nums">
+                    <TableCell className="font-mono text-[#52525B] tabular-nums">
                       {customer.phone}
                     </TableCell>
                     <TableCell className="text-right">
@@ -141,16 +150,18 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
                           variant="outline"
                           size="sm"
                           onClick={() => setHistoryCustomer(customer)}
+                          className="border-[#E4E4E0] bg-white text-[#111827] hover:bg-zinc-50"
                         >
-                          <Receipt className="mr-1.5 size-3.5" />
+                          <Receipt className="mr-1.5 size-3.5 text-[#52525B]" />
                           View Bills
                         </Button>
                         <Button
                           variant="outline"
                           size="sm"
                           onClick={() => handleOpenEdit(customer)}
+                          className="border-[#E4E4E0] bg-white text-[#111827] hover:bg-zinc-50"
                         >
-                          <Pencil className="mr-1.5 size-3.5" />
+                          <Pencil className="mr-1.5 size-3.5 text-[#52525B]" />
                           Edit
                         </Button>
                       </div>
@@ -162,18 +173,15 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
           </div>
 
           {/* Mobile Cards */}
-          <div className="space-y-3 md:hidden">
+          <div className="divide-y divide-[#E4E4E0] rounded-xl border border-[#E4E4E0] bg-white md:hidden">
             {filteredCustomers.map((customer) => (
-              <div
-                key={customer.id}
-                className="rounded-lg border border-border bg-card p-4"
-              >
+              <div key={customer.id} className="p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 space-y-0.5">
-                    <p className="truncate text-sm font-semibold text-foreground">
+                    <p className="truncate text-sm font-semibold text-[#111827]">
                       {customer.name}
                     </p>
-                    <p className="text-sm text-muted-foreground tabular-nums">
+                    <p className="font-mono text-sm text-[#52525B] tabular-nums">
                       {customer.phone}
                     </p>
                   </div>
@@ -183,19 +191,19 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="flex-1"
+                    className="flex-1 border-[#E4E4E0] bg-white text-[#111827] hover:bg-zinc-50"
                     onClick={() => setHistoryCustomer(customer)}
                   >
-                    <Receipt className="mr-1.5 size-3.5" />
+                    <Receipt className="mr-1.5 size-3.5 text-[#52525B]" />
                     View Bills
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
-                    className="flex-1"
+                    className="flex-1 border-[#E4E4E0] bg-white text-[#111827] hover:bg-zinc-50"
                     onClick={() => handleOpenEdit(customer)}
                   >
-                    <Pencil className="mr-1.5 size-3.5" />
+                    <Pencil className="mr-1.5 size-3.5 text-[#52525B]" />
                     Edit
                   </Button>
                 </div>
@@ -219,6 +227,6 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
         }}
         customer={historyCustomer}
       />
-    </div>
+    </PageTransition>
   );
 }

@@ -28,13 +28,13 @@ export function TopHeader({ businessName }: TopHeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-background px-4 md:px-6">
+    <header className="sticky-bar sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#E4E4E0] px-4 md:px-6">
       <div className="flex min-w-0 items-center gap-2.5">
-        <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground md:hidden">
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#0F4C3A] text-white md:hidden">
           <Receipt className="size-4" />
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-foreground md:text-base">
+          <p className="truncate text-sm font-semibold text-[#111827] md:text-base">
             {businessName}
           </p>
         </div>
@@ -46,7 +46,7 @@ export function TopHeader({ businessName }: TopHeaderProps) {
         <Link
           href="/settings"
           aria-label="Settings"
-          className="inline-flex size-11 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-lg border border-[#E4E4E0] bg-white text-[#52525B] transition-colors hover:border-[#C8C8C2] hover:bg-zinc-50 hover:text-[#111827] md:hidden"
         >
           <Settings className="size-4" />
         </Link>
@@ -56,9 +56,9 @@ export function TopHeader({ businessName }: TopHeaderProps) {
           onClick={handleSignOut}
           disabled={isSigningOut}
           aria-label={isSigningOut ? "Signing out..." : "Sign Out"}
-          className="inline-flex h-11 items-center gap-2 rounded-md border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 sm:h-9"
+          className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#E4E4E0] bg-white px-3 text-xs font-medium text-[#111827] transition-colors hover:border-[#C8C8C2] hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-50 sm:h-9"
         >
-          <LogOut className="size-3.5 shrink-0" />
+          <LogOut className="size-3.5 shrink-0 text-[#52525B]" />
           <span className="hidden sm:inline">
             {isSigningOut ? "Signing out..." : "Sign Out"}
           </span>

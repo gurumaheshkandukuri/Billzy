@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Building2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { PageTransition } from "@/components/shared/motion";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -78,25 +79,25 @@ export function BusinessSettingsForm({
   }
 
   return (
-    <div className="space-y-6">
+    <PageTransition className="space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+        <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
           Settings
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-[#52525B]">
           Manage your business profile and receipt contact details.
         </p>
       </div>
 
-      <Card className="max-w-2xl">
+      <Card className="max-w-2xl border-[#E4E4E0] bg-white">
         <CardHeader>
-          <div className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-md border border-border bg-muted text-foreground">
+          <div className="flex items-center gap-3">
+            <div className="flex size-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700">
               <Building2 className="size-4" />
             </div>
             <div>
-              <CardTitle>Business Profile</CardTitle>
-              <CardDescription>
+              <CardTitle className="text-[#111827]">Business Profile</CardTitle>
+              <CardDescription className="text-[#52525B]">
                 These details appear automatically on your shared WhatsApp and SMS bill receipts.
               </CardDescription>
             </div>
@@ -113,7 +114,7 @@ export function BusinessSettingsForm({
                 value={email}
                 readOnly
                 disabled
-                className="bg-muted text-muted-foreground"
+                className="bg-zinc-100 text-[#52525B]"
               />
             </div>
 
@@ -163,7 +164,11 @@ export function BusinessSettingsForm({
           </CardContent>
 
           <CardFooter className="border-t border-border pt-4">
-            <Button type="submit" disabled={isSubmitting}>
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white transition-colors hover:bg-[#0B3B2D] sm:min-h-9 sm:w-auto"
+            >
               {isSubmitting ? (
                 <>
                   <Loader2 className="mr-2 size-4 animate-spin" />
@@ -176,6 +181,6 @@ export function BusinessSettingsForm({
           </CardFooter>
         </form>
       </Card>
-    </div>
+    </PageTransition>
   );
 }

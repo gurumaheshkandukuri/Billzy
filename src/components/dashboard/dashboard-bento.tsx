@@ -1,0 +1,286 @@
+"use client";
+
+import { ArrowRight, Package, Plus, Receipt } from "lucide-react";
+import { EmptyState } from "@/components/shared/empty-state";
+import { GlassIcon, type GlassIconName } from "@/components/shared/glass-icon";
+import { AnimatedCounter, PageTransition } from "@/components/shared/motion";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Link } from "@/i18n/navigation";
+import type { DashboardData } from "@/lib/actions/dashboard";
+import {
+  formatBillDate,
+  formatCurrency,
+  type SupportedLocale,
+} from "@/lib/formatters";
+import { cn } from "@/lib/utils";
+
+interface DashboardBentoProps {
+  data: DashboardData;
+  locale: SupportedLocale;
+  labels: {
+    welcomeBack: string;
+    subtitle: string;
+    createNewBill: string;
+    addProduct: string;
+    totalRevenue: string;
+    todaysSales: string;
+    totalBills: string;
+    customersAndProducts: string;
+    recentBills: string;
+    viewAllBills: string;
+    noBillsYet: string;
+    noBillsDescription: string;
+    billNumber: string;
+    customer: string;
+    date: string;
+    amount: string;
+  };
+}
+
+export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
+  const currency = data.currencySymbol || "₹";
+
+  const metrics: Array<{
+    key: string;
+    label: string;
+    numericValue?: number;
+    displayValue?: string;
+    isCurrency: boolean;
+    glassIcon: GlassIconName;
+    valueClass: string;
+  }> = [
+    {
+      key: "revenue",
+      label: labels.totalRevenue,
+      numericValue: data.totalRevenue,
+      isCurrency: true,
+      glassIcon: "trend-up",
+      valueClass: "text-[#059669]",
+    },
+    {
+      key: "today",
+      label: labels.todaysSales,
+      numericValue: data.todaySales,
+      isCurrency: true,
+      glassIcon: "calendar-check",
+      valueClass: "text-[#111827]",
+    },
+    {
+      key: "bills",
+      label: labels.totalBills,
+      displayValue: String(data.totalBills),
+      isCurrency: false,
+      glassIcon: "hash",
+      valueClass: "text-[#111827]",
+    },
+    {
+      key: "catalog",
+      label: labels.customersAndProducts,
+      displayValue: `${data.totalCustomers} / ${data.totalProducts}`,
+      isCurrency: false,
+      glassIcon: "users-three",
+      valueClass: "text-[#111827]",
+    },
+  ];
+
+  return (
+    <PageTransition className="space-y-6">
+      {/* Top Action Bar */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+            {labels.welcomeBack}
+          </h1>
+          <p className="text-sm text-[#52525B]">{labels.subtitle}</p>
+        </div>
+
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <Link
+            href="/billing/new"
+            className={cn(
+              buttonVariants({ size: "default" }),
+              "min-h-11 w-full bg-[#0F4C3A] font-semibold text-white transition-colors hover:bg-[#0B3B2D] sm:min-h-9 sm:w-auto"
+            )}
+          >
+            <Plus className="mr-2 size-4" />
+            {labels.createNewBill}
+          </Link>
+          <Link
+            href="/products"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "default" }),
+              "min-h-11 w-full border-[#E4E4E0] bg-white font-medium text-[#111827] hover:border-[#C8C8C2] hover:bg-zinc-50 sm:min-h-9 sm:w-auto"
+            )}
+          >
+            <Package className="mr-2 size-4" />
+            {labels.addProduct}
+          </Link>
+        </div>
+      </div>
+
+      {/* 4 Flat KPI Cards */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {metrics.map((metric) => (
+          <Card
+            key={metric.key}
+            className="border-[#E4E4E0] bg-white transition-colors hover:border-[#C8C8C2]"
+          >
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+                {metric.label}
+              </CardTitle>
+              <GlassIcon name={metric.glassIcon} tone="neutral" size="sm" />
+            </CardHeader>
+            <CardContent>
+              <p
+                className={cn(
+                  "text-2xl font-bold tracking-tight tabular-nums",
+                  metric.valueClass
+                )}
+              >
+                {metric.isCurrency ? (
+                  <AnimatedCounter
+                    value={metric.numericValue ?? 0}
+                    currencySymbol={currency}
+                  />
+                ) : (
+                  metric.displayValue
+                )}
+              </p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Recent Bills Section */}
+      <Card className="border-[#E4E4E0] bg-white">
+        <CardHeader className="flex flex-row items-center justify-between gap-4 pb-4">
+          <CardTitle className="text-base font-semibold text-[#111827]">
+            {labels.recentBills}
+          </CardTitle>
+          {data.totalBills > 0 ? (
+            <Link
+              href="/bills"
+              className={cn(
+                buttonVariants({ variant: "ghost", size: "sm" }),
+                "text-[#52525B] hover:bg-zinc-100 hover:text-[#111827]"
+              )}
+            >
+              {labels.viewAllBills}
+              <ArrowRight className="ml-1.5 size-3.5" />
+            </Link>
+          ) : null}
+        </CardHeader>
+        <CardContent>
+          {data.recentBills.length === 0 ? (
+            <EmptyState
+              icon={Receipt}
+              title={labels.noBillsYet}
+              description={labels.noBillsDescription}
+              action={
+                <Link
+                  href="/billing/new"
+                  className={cn(
+                    buttonVariants(),
+                    "bg-[#0F4C3A] text-white hover:bg-[#0B3B2D]"
+                  )}
+                >
+                  <Plus className="mr-2 size-4" />
+                  {labels.createNewBill}
+                </Link>
+              }
+            />
+          ) : (
+            <>
+              <div className="hidden overflow-hidden rounded-lg border border-[#E4E4E0] md:block">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="border-[#E4E4E0] bg-zinc-50/70 hover:bg-zinc-50/70">
+                      <TableHead className="w-[110px] text-[#52525B]">
+                        {labels.billNumber}
+                      </TableHead>
+                      <TableHead className="text-[#52525B]">
+                        {labels.customer}
+                      </TableHead>
+                      <TableHead className="text-[#52525B]">
+                        {labels.date}
+                      </TableHead>
+                      <TableHead className="text-right text-[#52525B]">
+                        {labels.amount}
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {data.recentBills.map((bill) => (
+                      <TableRow
+                        key={bill.id}
+                        className="border-[#E4E4E0] hover:bg-zinc-50"
+                      >
+                        <TableCell>
+                          <span className="inline-flex items-center rounded bg-zinc-100 px-2 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
+                            #{bill.bill_number}
+                          </span>
+                        </TableCell>
+                        <TableCell>
+                          <div className="space-y-0.5">
+                            <p className="font-medium text-[#111827]">
+                              {bill.customer_name_snapshot}
+                            </p>
+                            <p className="font-mono text-xs text-[#52525B] tabular-nums">
+                              {bill.customer_phone_snapshot}
+                            </p>
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-sm text-[#52525B]">
+                          {formatBillDate(bill.created_at, locale)}
+                        </TableCell>
+                        <TableCell className="text-right font-mono font-semibold text-[#059669] tabular-nums">
+                          {formatCurrency(bill.total_amount, currency)}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+
+              <div className="divide-y divide-[#E4E4E0] rounded-lg border border-[#E4E4E0] md:hidden">
+                {data.recentBills.map((bill) => (
+                  <div
+                    key={bill.id}
+                    className="flex items-center justify-between gap-3 p-3.5"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
+                          #{bill.bill_number}
+                        </span>
+                        <span className="truncate text-sm font-semibold text-[#111827]">
+                          {bill.customer_name_snapshot}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#52525B]">
+                        {formatBillDate(bill.created_at, locale)}
+                      </p>
+                    </div>
+                    <p className="shrink-0 font-mono text-sm font-semibold text-[#059669] tabular-nums">
+                      {formatCurrency(bill.total_amount, currency)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </CardContent>
+      </Card>
+    </PageTransition>
+  );
+}

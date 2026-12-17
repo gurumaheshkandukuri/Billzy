@@ -15,12 +15,12 @@ export function LoadingState({
       role="status"
       aria-live="polite"
       className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-lg border border-border bg-card p-8 text-center",
+        "flex flex-col items-center justify-center gap-3 rounded-xl border border-[#E4E4E0] bg-white p-8 text-center",
         className
       )}
     >
-      <Loader2 className="size-6 animate-spin text-muted-foreground" />
-      <p className="text-sm font-medium text-muted-foreground">{message}</p>
+      <Loader2 className="size-5 animate-spin text-[#0F4C3A]" />
+      <p className="text-sm font-medium text-[#52525B]">{message}</p>
     </div>
   );
 }

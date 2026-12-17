@@ -12,7 +12,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Separator } from "@/components/ui/separator";
 import {
   Table,
   TableBody,
@@ -87,7 +86,7 @@ function BillDetailContent({
   if (error) {
     return (
       <div
-        className="rounded-md border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive"
+        className="rounded-md border border-[#DC2626]/30 bg-red-50 p-4 text-sm text-[#DC2626]"
         role="alert"
       >
         {error}
@@ -134,102 +133,121 @@ function BillDetailContent({
 
   return (
     <div className="space-y-4">
-      {/* Shop & Bill Header */}
-      <div className="rounded-md border border-border bg-muted/30 p-4 text-sm">
+      {/* Matte Thermal Paper Receipt Preview */}
+      <div className="space-y-3 rounded-lg border border-dashed border-zinc-300 bg-[#FAF9F6] p-4 text-sm">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="font-semibold text-foreground">
+            <p className="font-semibold text-[#111827]">
               {business?.business_name ?? "Business"}
             </p>
             {business?.phone ? (
-              <p className="text-muted-foreground">Ph: {business.phone}</p>
+              <p className="font-mono text-xs text-[#52525B] tabular-nums">
+                Ph: {business.phone}
+              </p>
             ) : null}
             {business?.address ? (
-              <p className="text-muted-foreground">{business.address}</p>
+              <p className="text-xs text-[#52525B]">{business.address}</p>
             ) : null}
           </div>
           <div className="mt-2 sm:mt-0 sm:text-right">
-            <p className="font-semibold text-foreground">
-              Bill #{bill.bill_number}
-            </p>
-            <p className="text-xs text-muted-foreground">
+            <span className="inline-flex items-center rounded bg-zinc-200/80 px-2 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
+              #{bill.bill_number}
+            </span>
+            <p className="mt-1 text-xs text-[#52525B]">
               {formatBillDate(bill.created_at)}
             </p>
           </div>
         </div>
 
-        <Separator className="my-3" />
+        <div className="border-t border-dashed border-zinc-300" />
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div>
-            <span className="text-xs text-muted-foreground">Customer: </span>
-            <span className="font-medium text-foreground">
+            <span className="text-[#52525B]">Customer: </span>
+            <span className="font-medium text-[#111827]">
               {bill.customer_name_snapshot}
             </span>
           </div>
-          <span className="text-muted-foreground tabular-nums">
+          <span className="font-mono text-[#52525B] tabular-nums">
             {bill.customer_phone_snapshot}
           </span>
         </div>
-      </div>
 
-      {/* Itemized Breakdown */}
-      <div className="rounded-md border border-border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Item</TableHead>
-              <TableHead className="text-right">Qty</TableHead>
-              <TableHead className="text-right">Price</TableHead>
-              <TableHead className="text-right">Total</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {items.map((item) => (
-              <TableRow key={item.id}>
-                <TableCell className="font-medium text-foreground">
-                  {item.product_name_snapshot}
-                </TableCell>
-                <TableCell className="text-right tabular-nums text-muted-foreground">
-                  {formatQty(item.quantity)}
-                </TableCell>
-                <TableCell className="text-right tabular-nums text-muted-foreground">
-                  {formatCurrency(item.unit_price, currencySymbol)}
-                </TableCell>
-                <TableCell className="text-right font-medium tabular-nums">
-                  {formatCurrency(item.line_total, currencySymbol)}
-                </TableCell>
+        <div className="border-t border-dashed border-zinc-300" />
+
+        {/* Itemized Breakdown */}
+        <div className="overflow-hidden rounded-md border border-[#E4E4E0] bg-white">
+          <Table>
+            <TableHeader>
+              <TableRow className="border-[#E4E4E0] bg-zinc-50/70">
+                <TableHead className="text-[#52525B]">Item</TableHead>
+                <TableHead className="text-right text-[#52525B]">Qty</TableHead>
+                <TableHead className="text-right text-[#52525B]">Price</TableHead>
+                <TableHead className="text-right text-[#52525B]">Total</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+            </TableHeader>
+            <TableBody>
+              {items.map((item) => (
+                <TableRow key={item.id} className="border-[#E4E4E0]">
+                  <TableCell className="font-medium text-[#111827]">
+                    {item.product_name_snapshot}
+                  </TableCell>
+                  <TableCell className="text-right font-mono tabular-nums text-[#52525B]">
+                    {formatQty(item.quantity)}
+                  </TableCell>
+                  <TableCell className="text-right font-mono tabular-nums text-[#52525B]">
+                    {formatCurrency(item.unit_price, currencySymbol)}
+                  </TableCell>
+                  <TableCell className="text-right font-mono font-medium text-[#111827] tabular-nums">
+                    {formatCurrency(item.line_total, currencySymbol)}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
 
-      {/* Total */}
-      <div className="flex items-center justify-between rounded-md border border-border bg-card px-4 py-3">
-        <span className="text-sm font-semibold text-foreground">Total Amount</span>
-        <span className="text-lg font-bold tabular-nums text-foreground">
-          {formatCurrency(bill.total_amount, currencySymbol)}
-        </span>
+        <div className="border-t border-dashed border-zinc-300" />
+
+        {/* Total */}
+        <div className="flex items-center justify-between pt-0.5">
+          <span className="text-sm font-semibold text-[#111827]">Total Amount</span>
+          <span className="font-mono text-lg font-bold tabular-nums text-[#059669]">
+            {formatCurrency(bill.total_amount, currencySymbol)}
+          </span>
+        </div>
       </div>
 
       {/* Digital Sharing Actions */}
       <div className="space-y-2.5 pt-1">
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          <Button type="button" onClick={handleShareWhatsApp}>
+          <Button
+            type="button"
+            onClick={handleShareWhatsApp}
+            className="min-h-11 bg-[#16A34A] font-semibold text-white hover:bg-[#15803D]"
+          >
             <Send className="mr-2 size-4" />
             WhatsApp
           </Button>
-          <Button type="button" variant="outline" onClick={handleShareSms}>
+          <Button
+            type="button"
+            onClick={handleShareSms}
+            className="min-h-11 bg-[#0369A1] font-semibold text-white hover:bg-[#075985]"
+          >
             <MessageSquare className="mr-2 size-4" />
             SMS
           </Button>
-          <Button type="button" variant="secondary" onClick={handleShareBoth}>
+          <Button
+            type="button"
+            variant="default"
+            onClick={handleShareBoth}
+            className="min-h-11 bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3B2D]"
+          >
             <Share2 className="mr-2 size-4" />
             Share Both
           </Button>
         </div>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-[#52525B]">
           WhatsApp or your SMS app will open with the prefilled receipt—tap Send in each app to deliver.
         </p>
       </div>
@@ -245,7 +263,7 @@ export function BillDetailDialog({
 }: BillDetailDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
+      <DialogContent className="max-h-[90vh] overflow-y-auto border-[#E4E4E0] bg-white text-[#111827] sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>
             {bill ? `Bill #${bill.bill_number} Details` : "Bill Details"}
@@ -260,7 +278,11 @@ export function BillDetailDialog({
         ) : null}
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+          <Button
+            variant="outline"
+            onClick={() => onOpenChange(false)}
+            className="border-[#E4E4E0]"
+          >
             Close
           </Button>
         </DialogFooter>

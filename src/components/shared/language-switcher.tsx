@@ -1,7 +1,9 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { motion, useReducedMotion } from "framer-motion";
 import { Languages } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { SNAPPY_SPRING } from "@/components/shared/motion";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
@@ -21,6 +23,7 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   const router = useRouter();
   const pathname = usePathname();
   const t = useTranslations("common");
+  const prefersReduced = useReducedMotion();
 
   function handleSelect(nextLocale: Locale) {
     if (nextLocale === locale) return;
@@ -30,13 +33,16 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border border-border bg-card p-1",
+        "inline-flex items-center gap-1 rounded-lg border border-[#E4E4E0] bg-white p-1",
         className
       )}
       role="group"
       aria-label={t("selectLanguage")}
     >
-      <span className="flex items-center px-2 text-muted-foreground" aria-hidden="true">
+      <span
+        className="flex items-center px-2 text-[#52525B]"
+        aria-hidden="true"
+      >
         <Languages className="size-4" />
       </span>
       {LOCALE_OPTIONS.map((option) => {
@@ -48,13 +54,20 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
             onClick={() => handleSelect(option.code)}
             aria-pressed={isActive}
             className={cn(
-              "min-h-11 rounded px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8 sm:px-2.5",
+              "relative min-h-11 rounded-md px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C3A] sm:min-h-8 sm:px-2.5",
               isActive
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                ? "text-white"
+                : "text-[#52525B] hover:text-[#111827]"
             )}
           >
-            {option.label}
+            {isActive ? (
+              <motion.span
+                layoutId="lang-pill"
+                transition={prefersReduced ? { duration: 0 } : SNAPPY_SPRING}
+                className="absolute inset-0 rounded-md bg-[#0F4C3A]"
+              />
+            ) : null}
+            <span className="relative z-10">{option.label}</span>
           </button>
         );
       })}

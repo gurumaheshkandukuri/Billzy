@@ -4,8 +4,8 @@ import { useMemo, useState } from "react";
 import { Package, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { EmptyState } from "@/components/shared/empty-state";
+import { PageTransition } from "@/components/shared/motion";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import {
   Table,
@@ -51,15 +51,18 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
   }
 
   return (
-    <div className="space-y-6">
+    <PageTransition className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
             {t("title")}
           </h1>
-          <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
+          <p className="text-sm text-[#52525B]">{t("subtitle")}</p>
         </div>
-        <Button onClick={handleOpenAdd} className="w-full sm:w-auto">
+        <Button
+          onClick={handleOpenAdd}
+          className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3B2D] sm:min-h-9 sm:w-auto"
+        >
           <Plus className="mr-2 size-4" />
           {t("addProduct")}
         </Button>
@@ -98,24 +101,29 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
         <EmptyState icon={Search} title={t("noSearchResults")} />
       ) : (
         <>
-          <div className="hidden overflow-hidden rounded-lg border border-border bg-card md:block">
+          <div className="hidden overflow-hidden rounded-xl border border-[#E4E4E0] bg-white md:block">
             <Table>
               <TableHeader>
-                <TableRow>
-                  <TableHead>{t("productName")}</TableHead>
-                  <TableHead className="text-right">{t("unitPrice")}</TableHead>
-                  <TableHead className="w-[140px] text-right">
+                <TableRow className="border-[#E4E4E0] bg-zinc-50/70 hover:bg-zinc-50/70">
+                  <TableHead className="text-[#52525B]">{t("productName")}</TableHead>
+                  <TableHead className="text-right text-[#52525B]">
+                    {t("unitPrice")}
+                  </TableHead>
+                  <TableHead className="w-[140px] text-right text-[#52525B]">
                     {t("actions")}
                   </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filteredProducts.map((product) => (
-                  <TableRow key={product.id}>
-                    <TableCell className="font-medium text-foreground">
+                  <TableRow
+                    key={product.id}
+                    className="border-[#E4E4E0] hover:bg-zinc-50"
+                  >
+                    <TableCell className="font-medium text-[#111827]">
                       {product.name}
                     </TableCell>
-                    <TableCell className="text-right font-mono tabular-nums">
+                    <TableCell className="text-right font-mono font-semibold text-[#059669] tabular-nums">
                       {formatCurrency(product.price)}
                     </TableCell>
                     <TableCell className="text-right">
@@ -125,6 +133,7 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
                           size="icon-sm"
                           onClick={() => handleOpenEdit(product)}
                           aria-label={`${t("editProduct")}: ${product.name}`}
+                          className="text-[#52525B] hover:bg-zinc-100 hover:text-[#111827]"
                         >
                           <Pencil className="size-4" />
                         </Button>
@@ -133,7 +142,7 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
                           size="icon-sm"
                           onClick={() => setDeletingProduct(product)}
                           aria-label={`${t("deleteProduct")}: ${product.name}`}
-                          className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                          className="text-[#DC2626] hover:bg-red-50 hover:text-[#DC2626]"
                         >
                           <Trash2 className="size-4" />
                         </Button>
@@ -145,39 +154,41 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
             </Table>
           </div>
 
-          <div className="space-y-3 md:hidden">
+          <div className="divide-y divide-[#E4E4E0] rounded-xl border border-[#E4E4E0] bg-white md:hidden">
             {filteredProducts.map((product) => (
-              <Card key={product.id} className="border-border bg-card">
-                <CardContent className="flex items-center justify-between gap-3 p-4">
-                  <div className="min-w-0 space-y-1">
-                    <p className="truncate font-medium text-foreground">
-                      {product.name}
-                    </p>
-                    <p className="font-mono text-sm text-muted-foreground tabular-nums">
-                      {formatCurrency(product.price)}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-1">
-                    <Button
-                      variant="outline"
-                      size="icon-sm"
-                      onClick={() => handleOpenEdit(product)}
-                      aria-label={`${t("editProduct")}: ${product.name}`}
-                    >
-                      <Pencil className="size-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="icon-sm"
-                      onClick={() => setDeletingProduct(product)}
-                      aria-label={`${t("deleteProduct")}: ${product.name}`}
-                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                    >
-                      <Trash2 className="size-4" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+              <div
+                key={product.id}
+                className="flex items-center justify-between gap-3 p-4"
+              >
+                <div className="min-w-0 space-y-1">
+                  <p className="truncate font-semibold text-[#111827]">
+                    {product.name}
+                  </p>
+                  <p className="font-mono text-sm font-semibold text-[#059669] tabular-nums">
+                    {formatCurrency(product.price)}
+                  </p>
+                </div>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <Button
+                    variant="outline"
+                    size="icon-sm"
+                    onClick={() => handleOpenEdit(product)}
+                    aria-label={`${t("editProduct")}: ${product.name}`}
+                    className="border-[#E4E4E0] bg-white text-[#111827] hover:bg-zinc-50"
+                  >
+                    <Pencil className="size-4" />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon-sm"
+                    onClick={() => setDeletingProduct(product)}
+                    aria-label={`${t("deleteProduct")}: ${product.name}`}
+                    className="border-[#E4E4E0] bg-white text-[#DC2626] hover:bg-red-50"
+                  >
+                    <Trash2 className="size-4" />
+                  </Button>
+                </div>
+              </div>
             ))}
           </div>
         </>
@@ -197,6 +208,6 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
         }}
         product={deletingProduct}
       />
-    </div>
+    </PageTransition>
   );
 }

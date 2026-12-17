@@ -2,33 +2,34 @@
 
 **Fast, Mobile-First Billing & Business Management for Small Businesses**
 
-Small shop owners and local merchants often struggle with bloated, expensive accounting software or slow, error-prone paper notebooks. **Billzy** gives them a simple, fast, phone-friendly web application to manage products, customers, and itemized bills—and share digital receipts directly via WhatsApp and SMS at **zero operational cost**.
+Billzy replaces slow paper notebooks and bloated accounting software with a lightweight, zero-cost web application built for local shop owners and merchants. Manage your product catalog, save customer contacts, create itemized bills in seconds, and share clean text receipts directly via WhatsApp or SMS.
 
 ---
 
 ## Key Features
 
-- **Tri-Lingual Welcome & Interface:** Animated welcome experience and full UI support in **English (`en`)**, **Telugu (`te` — తెలుగు)**, and **Hindi (`hi` — हिन्दी)** powered by `next-intl`.
-- **Fast Itemized Billing Engine:** Pick an existing customer or quick-add a new one on the fly, add products from your catalog with live quantity and unit-price adjustments, calculate line totals (`quantity × price`) and final totals in real time (`₹`), and generate sequential per-business bill numbers (`#1`, `#2`, `#3`...).
-- **Zero-Cost Digital Receipt Sharing:** One-tap receipt sharing via **WhatsApp** (`https://wa.me/<phone>?text=...` click-to-chat) and native **SMS** (`sms:<phone>?body=...` URI scheme) with clean, prefilled plain-text receipts—requiring zero paid messaging APIs or DLT fees.
-- **Product & Customer Management:** Searchable product catalog (`₹`) with full CRUD support, plus a customer directory with per-customer billing history dialogs.
-- **Bill History & Live Business Dashboard:** Real-time metrics (Total Revenue, Today's Sales in IST, Total Bills, Total Customers, and Total Products) alongside a searchable, filterable bill history (`All Time`, `Today`, `Last 7 Days`, `This Month`) with immutable historical snapshots.
-- **Strict Multi-Tenant Data Isolation:** Built on PostgreSQL Row-Level Security (RLS) tied to `auth.uid()` so every shop owner accesses only their own business data.
+- **Tri-Lingual Interface (`en`, `te`, `hi`):** Switch seamlessly between **English**, **తెలుగు (Telugu)**, and **हिन्दी (Hindi)** across the welcome screen, authentication, onboarding, billing workspace, and dashboard.
+- **Fast Itemized Billing Engine:** Select an existing customer or quick-add a new customer on the fly, pick products from your catalog, adjust quantities and unit prices per line item, and calculate live line totals and grand totals in INR (`₹`).
+- **Sequential Per-Business Bill Numbers:** Automatically assigns sequential `#1, #2, #3...` bill numbers per business via a PostgreSQL `BEFORE INSERT` trigger (`assign_business_bill_number`) and stores product/customer snapshots so historical bills never break if catalog items are edited or deleted later.
+- **Zero-Cost Digital Receipt Sharing:** Hand off prefilled plain-text receipts directly to **WhatsApp** (`https://wa.me/<phone>?text=...`) and **SMS** (`sms:<phone>?body=...`)—no paid messaging APIs required.
+- **Searchable Products & Customers:** Full product CRUD (`₹` pricing) and customer directory with instant search and per-customer billing history modals.
+- **Live Business Dashboard (IST):** Displays real-time Total Revenue, Today's Sales (`Asia/Kolkata`), Total Bills, Customer/Product counts, and Recent Bills.
+- **Multi-Tenant Security (RLS):** Every table (`businesses`, `products`, `customers`, `bills`, `bill_items`) enforces PostgreSQL Row-Level Security tied to `auth.uid()`.
 
 ---
 
-## Architecture & Zero-Cost Tech Stack
+## Tech Stack
 
-Billzy is designed to run entirely on free tiers and native client-side protocols:
-
-| Layer | Technology | Purpose |
-| :--- | :--- | :--- |
-| **Frontend** | Next.js 16 (App Router), React 19, TypeScript | Server Actions, routing, type-safe UI |
-| **Styling & UI** | Tailwind CSS v4, `shadcn/ui`, Lucide Icons | Responsive mobile-first SaaS interface |
-| **Internationalization** | `next-intl` (`en`, `te`, `hi`) | Locale routing and translated UI strings |
-| **Backend, DB & Auth** | Supabase (PostgreSQL + Supabase Auth + RLS) | Multi-tenant persistence and authentication |
-| **Validation** | Zod | Strict form and server-action input validation |
-| **Deployment** | Vercel | Zero-config serverless hosting |
+| Layer | Technology |
+| --- | --- |
+| **Framework** | Next.js `16.5.2` (App Router, Turbopack) |
+| **UI & Language** | React `19.3.1`, TypeScript `5` |
+| **Styling & Components** | Tailwind CSS `v4`, `shadcn/ui` (`@base-ui/react`), Framer Motion |
+| **Icons** | `@phosphor-icons/react`, `lucide-react` |
+| **Internationalization** | `next-intl` (`en`, `te`, `hi`) |
+| **Database & Auth** | Supabase (Managed PostgreSQL + Auth + RLS) |
+| **Validation** | `zod` |
+| **Hosting** | Vercel (Free Hobby Tier) |
 
 ---
 
@@ -36,81 +37,68 @@ Billzy is designed to run entirely on free tiers and native client-side protocol
 
 ```text
 billzy/
-├── messages/                  # Translation files (en.json, te.json, hi.json)
+├── messages/                 # Translation dictionaries (en.json, te.json, hi.json)
 ├── src/
 │   ├── app/
-│   │   ├── [locale]/          # Locale-aware App Router pages
-│   │   │   ├── (app)/         # Authenticated workspace (dashboard, billing, bills, products, customers, settings)
-│   │   │   ├── login/         # Email/password sign-in
-│   │   │   ├── register/      # Account registration
-│   │   │   ├── onboarding/    # Business profile setup
-│   │   │   └── page.tsx       # Tri-lingual animated welcome screen
-│   │   └── globals.css        # Tailwind CSS v4 theme and styles
-│   ├── components/            # Modular UI components (billing, bills, customers, dashboard, layout, products, settings, shared, ui)
-│   ├── i18n/                  # next-intl routing and request configuration
+│   │   ├── [locale]/         # Localized App Router pages (welcome, login, register, onboarding)
+│   │   │   └── (app)/        # Protected business routes (dashboard, billing, bills, products, customers, settings)
+│   │   └── globals.css       # Tailwind v4 theme tokens & base styles
+│   ├── components/
+│   │   ├── billing/          # Billing workspace & post-bill share dialog
+│   │   ├── bills/            # Bill history manager & itemized detail/share dialog
+│   │   ├── customers/        # Customer directory, form & billing history dialogs
+│   │   ├── dashboard/        # Live KPI overview & recent bills
+│   │   ├── layout/           # Responsive sidebar, top header & mobile bottom nav
+│   │   ├── products/         # Product catalog manager & CRUD dialogs
+│   │   ├── settings/         # Business profile settings form
+│   │   ├── shared/           # LanguageSwitcher, EmptyState, LoadingState, ErrorState, Motion
+│   │   ├── ui/               # shadcn/ui primitives
+│   │   └── welcome/          # Tri-lingual welcome experience
+│   ├── i18n/                 # next-intl routing, request config & navigation helpers
 │   ├── lib/
-│   │   ├── actions/           # Next.js Server Actions (auth, billing, bills, customers, dashboard, products, settings)
-│   │   ├── supabase/          # Browser, server, and proxy Supabase clients
-│   │   ├── formatters.ts      # Currency (₹) and date formatting utilities
-│   │   ├── share.ts           # WhatsApp (wa.me) and SMS (sms:) receipt builders
-│   │   └── validators.ts      # Zod validation schemas
-│   └── types/                 # TypeScript interfaces matching PostgreSQL schema
+│   │   ├── actions/          # Next.js Server Actions (auth, billing, bills, customers, dashboard, products, settings)
+│   │   ├── supabase/         # Browser, Server, and Proxy Supabase SSR clients
+│   │   ├── formatters.ts     # INR currency, IST/locale date & India phone sanitization
+│   │   ├── share.ts          # Plain-text receipt builder & WhatsApp/SMS URL builders
+│   │   └── validators.ts     # Shared Zod schemas
+│   ├── types/                # TypeScript interfaces matching PostgreSQL schema
+│   └── proxy.ts              # Combined next-intl & Supabase session/route protection
 ├── supabase/
-│   └── schema.sql             # Idempotent PostgreSQL schema, triggers, indexes, and RLS policies
-├── .env.example               # Environment variable template
-├── PRD.md                     # Product Requirements Document
-└── TRD.md                     # Technical Requirements Document
+│   └── schema.sql            # Idempotent tables, indexes, bill_number trigger & RLS policies
+├── PRD.md                    # Product Requirements Document
+└── TRD.md                    # Technical Requirements Document
 ```
 
 ---
 
-## Local Setup & Installation
+## Local Setup Guide
 
-### 1. Clone the repository
-
+### 1. Clone the Repository
 ```bash
 git clone https://github.com/gurumaheshkandukuri/Billzy.git
 cd Billzy
 ```
 
-### 2. Install dependencies
-
+### 2. Install Dependencies
 ```bash
 npm install
 ```
 
-### 3. Set up Supabase database & RLS
+### 3. Configure Supabase Database
+1. Create a free project in [Supabase](https://supabase.com/).
+2. Open the **SQL Editor** in your Supabase Dashboard.
+3. Copy the entire contents of [`supabase/schema.sql`](supabase/schema.sql), paste it into a new query, and click **Run**.
+4. *(Optional for instant local signup)* In **Authentication → Providers → Email**, toggle **Confirm email** off or create test users with **Auto Confirm User** enabled.
 
-1. Create a free project on [Supabase](https://supabase.com/).
-2. Open the **SQL Editor** in your Supabase dashboard.
-3. Copy and run the contents of [`supabase/schema.sql`](supabase/schema.sql) to create all 5 tables (`businesses`, `products`, `customers`, `bills`, `bill_items`), indexes, the per-business sequential bill number trigger, and strict Row-Level Security policies.
-
-### 4. Configure environment variables
-
-Copy `.env.example` to `.env.local` and fill in your Supabase project credentials (found under **Project Settings → API**):
-
-```bash
-cp .env.example .env.local
-```
-
+### 4. Configure Environment Variables
+Create a `.env.local` file in the project root (already gitignored via `.env*`):
 ```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-or-publishable-key
 ```
 
-> **Note:** Never commit `.env.local` or expose a Supabase `service_role` key to the client.
-
-### 5. Run the development server
-
+### 5. Run the Development Server
 ```bash
 npm run dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the app.
-
----
-
-## Documentation
-
-- [Product Requirements Document (`PRD.md`)](PRD.md) — Product goals, scope, functional requirements, and UI/UX standards.
-- [Technical Requirements Document (`TRD.md`)](TRD.md) — System architecture, PostgreSQL schema, RLS security model, and client-side sharing protocols.
+Open [http://localhost:3000](http://localhost:3000) in your browser (or run `npx next dev -H 0.0.0.0` to test on a mobile device over local Wi-Fi).

@@ -23,11 +23,11 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-lg border border-destructive/30 bg-card p-8 text-center",
+        "flex flex-col items-center justify-center gap-3 rounded-xl border border-[#DC2626]/30 bg-white p-8 text-center",
         className
       )}
     >
-      <div className="flex size-10 items-center justify-center rounded-md border border-destructive/30 bg-destructive/10 text-destructive">
+      <div className="flex size-10 items-center justify-center rounded-lg bg-red-50 text-[#DC2626]">
         <AlertCircle className="size-5" />
       </div>
       <div className="space-y-1">

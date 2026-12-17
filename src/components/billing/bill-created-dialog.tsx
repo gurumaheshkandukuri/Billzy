@@ -11,8 +11,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Separator } from "@/components/ui/separator";
-import { formatCurrency, type SupportedLocale } from "@/lib/formatters";
+import {
+  formatBillDate,
+  formatCurrency,
+  type SupportedLocale,
+} from "@/lib/formatters";
 import {
   buildBillReceiptText,
   buildSmsShareUrl,
@@ -77,34 +80,79 @@ export function BillCreatedDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="max-h-[90vh] overflow-y-auto border-[#E4E4E0] bg-white text-[#111827] sm:max-w-md">
         <DialogHeader className="space-y-2">
-          <div className="flex items-center gap-2 text-foreground">
-            <div className="flex size-8 items-center justify-center rounded-md border border-border bg-muted">
-              <CheckCircle2 className="size-4" />
+          <div className="flex items-center gap-3">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#ECF5F2] text-[#059669]">
+              <CheckCircle2 className="size-5" />
             </div>
-            <DialogTitle>{t("billCreated")}</DialogTitle>
+            <div>
+              <DialogTitle className="text-[#111827]">
+                {t("billCreated")}
+              </DialogTitle>
+              <DialogDescription className="text-[#52525B]">
+                {t("billCreatedSubtitle")}
+              </DialogDescription>
+            </div>
           </div>
-          <DialogDescription>{t("billCreatedSubtitle")}</DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-3 rounded-lg border border-border bg-muted/40 p-4 text-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-muted-foreground">{t("billNumberLabel")}</span>
-            <span className="font-mono font-semibold text-foreground">
+        {/* Matte Thermal Paper Receipt Preview */}
+        <div className="space-y-3 rounded-lg border border-dashed border-zinc-300 bg-[#FAF9F6] p-4 text-sm">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-[#111827]">
+                {business.business_name}
+              </p>
+              <p className="font-mono text-xs text-[#52525B] tabular-nums">
+                Ph: {business.phone}
+              </p>
+            </div>
+            <span className="inline-flex shrink-0 items-center rounded bg-zinc-200/80 px-2 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
               #{bill.bill_number}
             </span>
           </div>
-          <div className="flex items-center justify-between gap-4">
-            <span className="text-muted-foreground">{t("customerLabel")}</span>
-            <span className="truncate font-medium text-foreground">
-              {bill.customer_name_snapshot} ({bill.customer_phone_snapshot})
+
+          <div className="border-t border-dashed border-zinc-300" />
+
+          <div className="flex items-center justify-between gap-3 text-xs">
+            <span className="font-medium text-[#111827]">
+              {bill.customer_name_snapshot}
+            </span>
+            <span className="font-mono text-[#52525B] tabular-nums">
+              {bill.customer_phone_snapshot}
             </span>
           </div>
-          <Separator />
-          <div className="flex items-center justify-between text-base font-semibold">
-            <span>{t("totalLabel")}</span>
-            <span className="font-mono tabular-nums">
+          <p className="text-[11px] text-[#52525B]">
+            {formatBillDate(bill.created_at, locale)}
+          </p>
+
+          <div className="border-t border-dashed border-zinc-300" />
+
+          <div className="space-y-1.5">
+            {items.map((item) => (
+              <div
+                key={item.id}
+                className="flex items-baseline justify-between gap-3 text-xs"
+              >
+                <span className="min-w-0 truncate text-[#111827]">
+                  {item.product_name_snapshot}{" "}
+                  <span className="font-mono text-[#52525B] tabular-nums">
+                    × {item.quantity}
+                  </span>
+                </span>
+                <span className="shrink-0 font-mono font-medium text-[#111827] tabular-nums">
+                  {formatCurrency(item.line_total, currencySymbol)}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="border-t border-dashed border-zinc-300" />
+
+          <div className="flex items-center justify-between text-base font-bold">
+            <span className="text-[#111827]">{t("totalLabel")}</span>
+            <span className="font-mono text-[#059669] tabular-nums">
               {formatCurrency(bill.total_amount, currencySymbol)}
             </span>
           </div>
@@ -116,14 +164,20 @@ export function BillCreatedDialog({
               href={whatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants({ variant: "default" }), "w-full")}
+              className={cn(
+                buttonVariants({ variant: "default" }),
+                "min-h-11 w-full bg-[#16A34A] font-semibold text-white hover:bg-[#15803D]"
+              )}
             >
               <MessageSquare className="mr-2 size-4" />
               {t("shareViaWhatsApp")}
             </a>
             <a
               href={smsUrl}
-              className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+              className={cn(
+                buttonVariants({ variant: "default" }),
+                "min-h-11 w-full bg-[#0369A1] font-semibold text-white hover:bg-[#075985]"
+              )}
             >
               <Smartphone className="mr-2 size-4" />
               {t("shareViaSms")}
@@ -132,24 +186,24 @@ export function BillCreatedDialog({
 
           <Button
             type="button"
-            variant="secondary"
-            className="w-full"
+            variant="default"
+            className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3B2D]"
             onClick={handleShareBoth}
           >
             <Share2 className="mr-2 size-4" />
             {t("shareBoth")}
           </Button>
 
-          <p className="text-xs leading-relaxed text-muted-foreground">
+          <p className="text-xs leading-relaxed text-[#52525B]">
             {t("shareNote")}
           </p>
         </div>
 
-        <DialogFooter className="pt-2">
+        <DialogFooter className="pt-1">
           <Button
             type="button"
             variant="outline"
-            className="w-full"
+            className="min-h-11 w-full border-[#E4E4E0]"
             onClick={onCreateAnother}
           >
             <Plus className="mr-2 size-4" />

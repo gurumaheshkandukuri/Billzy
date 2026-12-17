@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
+  Check,
   Loader2,
   Minus,
   Plus,
@@ -14,6 +16,11 @@ import {
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/shared/empty-state";
+import {
+  AnimatedCounter,
+  PageTransition,
+  SNAPPY_SPRING,
+} from "@/components/shared/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -35,6 +42,7 @@ import {
 import { useRouter } from "@/i18n/navigation";
 import { createBillAction } from "@/lib/actions/billing";
 import { formatCurrency } from "@/lib/formatters";
+import { cn } from "@/lib/utils";
 import { createBillSchema } from "@/lib/validators";
 import type { Bill, BillItem, Business, Customer, Product } from "@/types/database";
 import { BillCreatedDialog } from "./bill-created-dialog";
@@ -60,6 +68,7 @@ export function BillingWorkspace({
 }: BillingWorkspaceProps) {
   const t = useTranslations("billing");
   const router = useRouter();
+  const prefersReduced = useReducedMotion();
   const currencySymbol = business.currency_symbol || "₹";
 
   const [customers, setCustomers] = useState<Customer[]>(initialCustomers);
@@ -80,6 +89,13 @@ export function BillingWorkspace({
   const [createdBill, setCreatedBill] = useState<Bill | null>(null);
   const [createdItems, setCreatedItems] = useState<BillItem[]>([]);
   const [successDialogOpen, setSuccessDialogOpen] = useState(false);
+
+  const hasCustomerReady =
+    customerMode === "existing"
+      ? Boolean(selectedCustomer)
+      : Boolean(newCustomerName.trim() && newCustomerPhone.trim());
+  const hasItemsReady = lineItems.length > 0;
+  const isReadyToSave = hasCustomerReady && hasItemsReady;
 
   const filteredCustomers = useMemo(() => {
     const query = customerSearch.trim().toLowerCase();
@@ -246,18 +262,96 @@ export function BillingWorkspace({
   }
 
   return (
-    <div className="space-y-6 pb-24 md:pb-8">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          {t("title")}
-        </h1>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
+    <PageTransition className="space-y-6 pb-28 md:pb-8">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+            {t("title")}
+          </h1>
+          <p className="text-sm text-[#52525B]">{t("subtitle")}</p>
+        </div>
+
+        {/* Clean 3-Step Journey Progress Stepper */}
+        <div
+          className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-[#E4E4E0] bg-white px-3 py-2 text-xs font-medium"
+          aria-label="Billing progress"
+        >
+          <div className="flex items-center gap-1.5">
+            <span
+              className={cn(
+                "flex size-5 items-center justify-center rounded-full text-[11px] font-semibold",
+                hasCustomerReady
+                  ? "bg-[#059669] text-white"
+                  : "bg-zinc-100 text-[#111827]"
+              )}
+            >
+              {hasCustomerReady ? <Check className="size-3" /> : "1"}
+            </span>
+            <span
+              className={cn(
+                hasCustomerReady ? "font-semibold text-[#059669]" : "text-[#111827]"
+              )}
+            >
+              Customer
+            </span>
+          </div>
+
+          <span className="h-px w-4 bg-[#E4E4E0]" aria-hidden="true" />
+
+          <div className="flex items-center gap-1.5">
+            <span
+              className={cn(
+                "flex size-5 items-center justify-center rounded-full text-[11px] font-semibold",
+                hasItemsReady
+                  ? "bg-[#059669] text-white"
+                  : "bg-zinc-100 text-[#52525B]"
+              )}
+            >
+              {hasItemsReady ? <Check className="size-3" /> : "2"}
+            </span>
+            <span
+              className={cn(
+                hasItemsReady
+                  ? "font-semibold text-[#059669]"
+                  : hasCustomerReady
+                    ? "text-[#111827]"
+                    : "text-[#52525B]"
+              )}
+            >
+              Items
+            </span>
+          </div>
+
+          <span className="h-px w-4 bg-[#E4E4E0]" aria-hidden="true" />
+
+          <div className="flex items-center gap-1.5">
+            <span
+              className={cn(
+                "flex size-5 items-center justify-center rounded-full text-[11px] font-semibold",
+                isReadyToSave
+                  ? "bg-[#0F4C3A] text-white"
+                  : "bg-zinc-100 text-[#52525B]"
+              )}
+            >
+              3
+            </span>
+            <span
+              className={cn(
+                isReadyToSave
+                  ? "font-semibold text-[#0F4C3A]"
+                  : "text-[#52525B]"
+              )}
+            >
+              Total &amp; Save
+            </span>
+          </div>
+        </div>
       </div>
 
       {formError ? (
         <div
           role="alert"
-          className="rounded-md border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+          className="rounded-lg border border-[#DC2626]/30 bg-red-50 px-4 py-3 text-sm text-[#DC2626]"
         >
           {formError}
         </div>
@@ -266,20 +360,20 @@ export function BillingWorkspace({
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-5">
           {/* Customer Selection */}
-          <Card className="border-border bg-card">
+          <Card className="border-[#E4E4E0] bg-white">
             <CardHeader className="space-y-3 pb-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle className="text-base">
+                <CardTitle className="text-base font-semibold text-[#111827]">
                   {t("selectCustomer")}
                 </CardTitle>
-                <div className="inline-flex rounded-md border border-border bg-muted p-0.5">
+                <div className="inline-flex rounded-lg border border-[#E4E4E0] bg-zinc-50 p-0.5">
                   <button
                     type="button"
                     onClick={() => setCustomerMode("existing")}
-                    className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                       customerMode === "existing"
-                        ? "bg-background text-foreground shadow-xs"
-                        : "text-muted-foreground hover:text-foreground"
+                        ? "bg-white text-[#111827] shadow-xs"
+                        : "text-[#52525B] hover:text-[#111827]"
                     }`}
                   >
                     <UserCheck className="size-3.5" />
@@ -291,10 +385,10 @@ export function BillingWorkspace({
                       setCustomerMode("new");
                       setSelectedCustomer(null);
                     }}
-                    className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                       customerMode === "new"
-                        ? "bg-background text-foreground shadow-xs"
-                        : "text-muted-foreground hover:text-foreground"
+                        ? "bg-white text-[#111827] shadow-xs"
+                        : "text-[#52525B] hover:text-[#111827]"
                     }`}
                   >
                     <UserPlus className="size-3.5" />
@@ -306,12 +400,12 @@ export function BillingWorkspace({
             <CardContent className="space-y-3">
               {customerMode === "existing" ? (
                 selectedCustomer ? (
-                  <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/40 p-3">
+                  <div className="flex items-center justify-between gap-3 rounded-lg border border-[#E4E4E0] bg-zinc-50 p-3">
                     <div className="min-w-0">
-                      <p className="truncate font-medium text-foreground">
+                      <p className="truncate font-semibold text-[#111827]">
                         {selectedCustomer.name}
                       </p>
-                      <p className="font-mono text-xs text-muted-foreground">
+                      <p className="font-mono text-xs text-[#52525B] tabular-nums">
                         {selectedCustomer.phone}
                       </p>
                     </div>
@@ -328,7 +422,7 @@ export function BillingWorkspace({
                   <div className="space-y-3">
                     <div className="relative">
                       <Search
-                        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#52525B]"
                         aria-hidden="true"
                       />
                       <Input
@@ -340,7 +434,7 @@ export function BillingWorkspace({
                       />
                     </div>
                     {filteredCustomers.length === 0 ? (
-                      <p className="py-2 text-xs text-muted-foreground">
+                      <p className="py-2 text-xs text-[#52525B]">
                         {t("noCustomersFound")}
                       </p>
                     ) : (
@@ -353,12 +447,12 @@ export function BillingWorkspace({
                               setSelectedCustomer(customer);
                               setFormError(null);
                             }}
-                            className="flex w-full items-center justify-between rounded-md border border-border bg-background px-3 py-2 text-left text-sm transition-colors hover:bg-muted"
+                            className="flex w-full items-center justify-between rounded-lg border border-[#E4E4E0] bg-white px-3 py-2 text-left text-sm transition-colors hover:border-[#C8C8C2] hover:bg-zinc-50"
                           >
-                            <span className="truncate font-medium text-foreground">
+                            <span className="truncate font-medium text-[#111827]">
                               {customer.name}
                             </span>
-                            <span className="ml-2 shrink-0 font-mono text-xs text-muted-foreground">
+                            <span className="ml-2 shrink-0 font-mono text-xs text-[#52525B] tabular-nums">
                               {customer.phone}
                             </span>
                           </button>
@@ -393,14 +487,14 @@ export function BillingWorkspace({
                       onChange={(e) => setNewCustomerPhone(e.target.value)}
                     />
                   </div>
-                  <label className="flex cursor-pointer items-center gap-2 pt-1 text-xs text-muted-foreground">
+                  <label className="flex cursor-pointer items-center gap-2 pt-1 text-xs text-[#52525B]">
                     <input
                       type="checkbox"
                       checked={saveCustomerToDirectory}
                       onChange={(e) =>
                         setSaveCustomerToDirectory(e.target.checked)
                       }
-                      className="size-4 rounded border-border accent-primary"
+                      className="size-4 rounded border-[#E4E4E0] accent-[#0F4C3A]"
                     />
                     <span>{t("saveCustomerToDirectory")}</span>
                   </label>
@@ -410,20 +504,20 @@ export function BillingWorkspace({
           </Card>
 
           {/* Product Picker */}
-          <Card className="border-border bg-card">
+          <Card className="border-[#E4E4E0] bg-white">
             <CardHeader className="pb-4">
-              <CardTitle className="text-base">{t("addProduct")}</CardTitle>
+              <CardTitle className="text-base font-semibold text-[#111827]">
+                {t("addProduct")}
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {initialProducts.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
-                  {t("emptyCatalog")}
-                </p>
+                <p className="text-sm text-[#52525B]">{t("emptyCatalog")}</p>
               ) : (
                 <>
                   <div className="relative">
                     <Search
-                      className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                      className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#52525B]"
                       aria-hidden="true"
                     />
                     <Input
@@ -435,7 +529,7 @@ export function BillingWorkspace({
                     />
                   </div>
                   {filteredProducts.length === 0 ? (
-                    <p className="py-2 text-xs text-muted-foreground">
+                    <p className="py-2 text-xs text-[#52525B]">
                       {t("noProductsFound")}
                     </p>
                   ) : (
@@ -445,14 +539,14 @@ export function BillingWorkspace({
                           key={product.id}
                           type="button"
                           onClick={() => handleAddProduct(product)}
-                          className="flex items-center justify-between gap-3 rounded-md border border-border bg-background px-3 py-2 text-left text-sm transition-colors hover:bg-muted"
+                          className="flex items-center justify-between gap-3 rounded-lg border border-[#E4E4E0] bg-white px-3 py-2 text-left text-sm transition-colors hover:border-[#C8C8C2] hover:bg-zinc-50 active:scale-[0.99]"
                         >
-                          <span className="truncate font-medium text-foreground">
+                          <span className="truncate font-medium text-[#111827]">
                             {product.name}
                           </span>
-                          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-medium text-muted-foreground tabular-nums">
+                          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-semibold text-[#0F4C3A] tabular-nums">
                             {formatCurrency(product.price, currencySymbol)}
-                            <Plus className="size-3.5 text-foreground" />
+                            <Plus className="size-3.5" />
                           </span>
                         </button>
                       ))}
@@ -466,10 +560,15 @@ export function BillingWorkspace({
 
         {/* Line Items & Total */}
         <div className="space-y-4 lg:col-span-7">
-          <Card className="border-border bg-card">
+          <Card className="border-[#E4E4E0] bg-white">
             <CardHeader className="flex flex-row items-center justify-between pb-4">
-              <CardTitle className="text-base">{t("itemsTitle")}</CardTitle>
-              <Badge variant="secondary" className="font-mono">
+              <CardTitle className="text-base font-semibold text-[#111827]">
+                {t("itemsTitle")}
+              </CardTitle>
+              <Badge
+                variant="secondary"
+                className="bg-zinc-100 font-mono text-[#111827] tabular-nums"
+              >
                 {lineItems.length}
               </Badge>
             </CardHeader>
@@ -479,47 +578,187 @@ export function BillingWorkspace({
               ) : (
                 <>
                   {/* Desktop Table */}
-                  <div className="hidden overflow-hidden rounded-md border border-border md:block">
+                  <div className="hidden overflow-hidden rounded-lg border border-[#E4E4E0] md:block">
                     <Table>
                       <TableHeader>
-                        <TableRow>
-                          <TableHead>{t("addProduct")}</TableHead>
-                          <TableHead className="w-[140px]">
+                        <TableRow className="border-zinc-200 bg-zinc-50/70 hover:bg-zinc-50/70">
+                          <TableHead className="text-[#52525B]">
+                            {t("addProduct")}
+                          </TableHead>
+                          <TableHead className="w-[140px] text-[#52525B]">
                             {t("quantity")}
                           </TableHead>
-                          <TableHead className="w-[120px]">
+                          <TableHead className="w-[120px] text-[#52525B]">
                             {t("unitPrice")}
                           </TableHead>
-                          <TableHead className="text-right">
+                          <TableHead className="text-right text-[#52525B]">
                             {t("lineTotal")}
                           </TableHead>
                           <TableHead className="w-[48px]" />
                         </TableRow>
                       </TableHeader>
                       <TableBody>
-                        {lineItems.map((item) => {
-                          const lineTotal = item.quantity * item.unit_price;
-                          return (
-                            <TableRow key={item.key}>
-                              <TableCell className="font-medium text-foreground">
-                                {item.product_name_snapshot}
-                              </TableCell>
-                              <TableCell>
-                                <div className="flex items-center gap-1">
+                        <AnimatePresence initial={false}>
+                          {lineItems.map((item) => {
+                            const lineTotal = item.quantity * item.unit_price;
+                            return (
+                              <motion.tr
+                                key={item.key}
+                                initial={
+                                  prefersReduced
+                                    ? false
+                                    : { opacity: 0, y: -4 }
+                                }
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={
+                                  prefersReduced
+                                    ? undefined
+                                    : { opacity: 0, x: -8 }
+                                }
+                                transition={SNAPPY_SPRING}
+                                className="border-b border-zinc-200 transition-colors hover:bg-zinc-50"
+                              >
+                                <TableCell className="font-medium text-[#111827]">
+                                  {item.product_name_snapshot}
+                                </TableCell>
+                                <TableCell>
+                                  <div className="flex items-center gap-1">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        handleQuantityChange(
+                                          item.key,
+                                          Math.max(1, item.quantity - 1)
+                                        )
+                                      }
+                                      aria-label={`Decrease ${item.product_name_snapshot}`}
+                                      className="inline-flex size-7 items-center justify-center rounded-md border border-[#E4E4E0] bg-white text-[#111827] transition-colors hover:bg-zinc-50"
+                                    >
+                                      <Minus className="size-3" />
+                                    </button>
+                                    <Input
+                                      type="number"
+                                      inputMode="decimal"
+                                      min="0.01"
+                                      step="any"
+                                      value={item.quantity}
+                                      onChange={(e) =>
+                                        handleQuantityChange(
+                                          item.key,
+                                          parseFloat(e.target.value)
+                                        )
+                                      }
+                                      className="h-7 w-14 px-1.5 text-center font-mono text-xs tabular-nums"
+                                    />
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        handleQuantityChange(
+                                          item.key,
+                                          item.quantity + 1
+                                        )
+                                      }
+                                      aria-label={`Increase ${item.product_name_snapshot}`}
+                                      className="inline-flex size-7 items-center justify-center rounded-md border border-[#E4E4E0] bg-white text-[#111827] transition-colors hover:bg-zinc-50"
+                                    >
+                                      <Plus className="size-3" />
+                                    </button>
+                                  </div>
+                                </TableCell>
+                                <TableCell>
+                                  <Input
+                                    type="number"
+                                    inputMode="decimal"
+                                    min="0"
+                                    step="0.01"
+                                    value={item.unit_price}
+                                    onChange={(e) =>
+                                      handlePriceChange(
+                                        item.key,
+                                        parseFloat(e.target.value)
+                                      )
+                                    }
+                                    className="h-7 w-24 px-2 text-right font-mono text-xs tabular-nums"
+                                  />
+                                </TableCell>
+                                <TableCell className="text-right font-mono font-semibold text-[#059669] tabular-nums">
+                                  {formatCurrency(lineTotal, currencySymbol)}
+                                </TableCell>
+                                <TableCell className="text-right">
                                   <Button
                                     type="button"
-                                    variant="outline"
+                                    variant="ghost"
                                     size="icon-xs"
+                                    onClick={() => handleRemoveItem(item.key)}
+                                    aria-label={t("removeItem")}
+                                    className="text-[#DC2626] hover:bg-red-50 hover:text-[#DC2626]"
+                                  >
+                                    <Trash2 className="size-3.5" />
+                                  </Button>
+                                </TableCell>
+                              </motion.tr>
+                            );
+                          })}
+                        </AnimatePresence>
+                      </TableBody>
+                    </Table>
+                  </div>
+
+                  {/* Mobile Cards */}
+                  <div className="divide-y divide-zinc-200 rounded-lg border border-[#E4E4E0] md:hidden">
+                    <AnimatePresence initial={false}>
+                      {lineItems.map((item) => {
+                        const lineTotal = item.quantity * item.unit_price;
+                        return (
+                          <motion.div
+                            key={item.key}
+                            initial={
+                              prefersReduced
+                                ? false
+                                : { opacity: 0, y: 4 }
+                            }
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={
+                              prefersReduced
+                                ? undefined
+                                : { opacity: 0, height: 0 }
+                            }
+                            transition={SNAPPY_SPRING}
+                            className="space-y-3 p-3.5"
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <p className="font-semibold text-[#111827]">
+                                {item.product_name_snapshot}
+                              </p>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon-xs"
+                                onClick={() => handleRemoveItem(item.key)}
+                                aria-label={t("removeItem")}
+                                className="text-[#DC2626] hover:bg-red-50 hover:text-[#DC2626]"
+                              >
+                                <Trash2 className="size-3.5" />
+                              </Button>
+                            </div>
+                            <div className="grid grid-cols-2 gap-3">
+                              <div className="space-y-1">
+                                <Label className="text-xs text-[#52525B]">
+                                  {t("quantity")}
+                                </Label>
+                                <div className="flex items-center gap-1">
+                                  <button
+                                    type="button"
                                     onClick={() =>
                                       handleQuantityChange(
                                         item.key,
                                         Math.max(1, item.quantity - 1)
                                       )
                                     }
-                                    aria-label={`Decrease ${item.product_name_snapshot}`}
+                                    className="inline-flex size-8 items-center justify-center rounded-md border border-[#E4E4E0] bg-white text-[#111827]"
                                   >
-                                    <Minus className="size-3" />
-                                  </Button>
+                                    <Minus className="size-3.5" />
+                                  </button>
                                   <Input
                                     type="number"
                                     inputMode="decimal"
@@ -532,25 +771,26 @@ export function BillingWorkspace({
                                         parseFloat(e.target.value)
                                       )
                                     }
-                                    className="h-7 w-14 px-1.5 text-center font-mono text-xs"
+                                    className="h-8 px-1.5 text-center font-mono text-xs tabular-nums"
                                   />
-                                  <Button
+                                  <button
                                     type="button"
-                                    variant="outline"
-                                    size="icon-xs"
                                     onClick={() =>
                                       handleQuantityChange(
                                         item.key,
                                         item.quantity + 1
                                       )
                                     }
-                                    aria-label={`Increase ${item.product_name_snapshot}`}
+                                    className="inline-flex size-8 items-center justify-center rounded-md border border-[#E4E4E0] bg-white text-[#111827]"
                                   >
-                                    <Plus className="size-3" />
-                                  </Button>
+                                    <Plus className="size-3.5" />
+                                  </button>
                                 </div>
-                              </TableCell>
-                              <TableCell>
+                              </div>
+                              <div className="space-y-1">
+                                <Label className="text-xs text-[#52525B]">
+                                  {t("unitPrice")}
+                                </Label>
                                 <Input
                                   type="number"
                                   inputMode="decimal"
@@ -563,134 +803,22 @@ export function BillingWorkspace({
                                       parseFloat(e.target.value)
                                     )
                                   }
-                                  className="h-7 w-24 px-2 text-right font-mono text-xs"
+                                  className="h-8 text-right font-mono text-xs tabular-nums"
                                 />
-                              </TableCell>
-                              <TableCell className="text-right font-mono font-medium tabular-nums">
-                                {formatCurrency(lineTotal, currencySymbol)}
-                              </TableCell>
-                              <TableCell className="text-right">
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon-xs"
-                                  onClick={() => handleRemoveItem(item.key)}
-                                  aria-label={t("removeItem")}
-                                  className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                                >
-                                  <Trash2 className="size-3.5" />
-                                </Button>
-                              </TableCell>
-                            </TableRow>
-                          );
-                        })}
-                      </TableBody>
-                    </Table>
-                  </div>
-
-                  {/* Mobile Cards */}
-                  <div className="space-y-3 md:hidden">
-                    {lineItems.map((item) => {
-                      const lineTotal = item.quantity * item.unit_price;
-                      return (
-                        <div
-                          key={item.key}
-                          className="space-y-3 rounded-md border border-border bg-background p-3"
-                        >
-                          <div className="flex items-start justify-between gap-2">
-                            <p className="font-medium text-foreground">
-                              {item.product_name_snapshot}
-                            </p>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon-xs"
-                              onClick={() => handleRemoveItem(item.key)}
-                              aria-label={t("removeItem")}
-                              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                            >
-                              <Trash2 className="size-3.5" />
-                            </Button>
-                          </div>
-                          <div className="grid grid-cols-2 gap-3">
-                            <div className="space-y-1">
-                              <Label className="text-xs text-muted-foreground">
-                                {t("quantity")}
-                              </Label>
-                              <div className="flex items-center gap-1">
-                                <Button
-                                  type="button"
-                                  variant="outline"
-                                  size="icon-xs"
-                                  onClick={() =>
-                                    handleQuantityChange(
-                                      item.key,
-                                      Math.max(1, item.quantity - 1)
-                                    )
-                                  }
-                                >
-                                  <Minus className="size-3" />
-                                </Button>
-                                <Input
-                                  type="number"
-                                  inputMode="decimal"
-                                  min="0.01"
-                                  step="any"
-                                  value={item.quantity}
-                                  onChange={(e) =>
-                                    handleQuantityChange(
-                                      item.key,
-                                      parseFloat(e.target.value)
-                                    )
-                                  }
-                                  className="h-7 px-1.5 text-center font-mono text-xs"
-                                />
-                                <Button
-                                  type="button"
-                                  variant="outline"
-                                  size="icon-xs"
-                                  onClick={() =>
-                                    handleQuantityChange(
-                                      item.key,
-                                      item.quantity + 1
-                                    )
-                                  }
-                                >
-                                  <Plus className="size-3" />
-                                </Button>
                               </div>
                             </div>
-                            <div className="space-y-1">
-                              <Label className="text-xs text-muted-foreground">
-                                {t("unitPrice")}
-                              </Label>
-                              <Input
-                                type="number"
-                                inputMode="decimal"
-                                min="0"
-                                step="0.01"
-                                value={item.unit_price}
-                                onChange={(e) =>
-                                  handlePriceChange(
-                                    item.key,
-                                    parseFloat(e.target.value)
-                                  )
-                                }
-                                className="h-7 text-right font-mono text-xs"
-                              />
+                            <div className="flex items-center justify-between pt-1 text-sm">
+                              <span className="text-[#52525B]">
+                                {t("lineTotal")}
+                              </span>
+                              <span className="font-mono font-bold text-[#059669] tabular-nums">
+                                {formatCurrency(lineTotal, currencySymbol)}
+                              </span>
                             </div>
-                          </div>
-                          <div className="flex items-center justify-between border-t border-border pt-2 text-sm">
-                            <span className="text-muted-foreground">
-                              {t("lineTotal")}
-                            </span>
-                            <span className="font-mono font-semibold tabular-nums">
-                              {formatCurrency(lineTotal, currencySymbol)}
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })}
+                          </motion.div>
+                        );
+                      })}
+                    </AnimatePresence>
                   </div>
                 </>
               )}
@@ -698,14 +826,17 @@ export function BillingWorkspace({
           </Card>
 
           {/* Final Amount & Generate Action */}
-          <div className="sticky bottom-16 z-10 rounded-lg border border-border bg-card p-4 shadow-sm md:static">
+          <div className="sticky bottom-16 z-20 rounded-xl border border-[#E4E4E0] bg-white p-4 shadow-sm md:static">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-0.5">
-                <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#52525B]">
                   {t("finalAmount")}
                 </p>
-                <p className="font-mono text-2xl font-semibold tracking-tight text-foreground tabular-nums">
-                  {formatCurrency(totalAmount, currencySymbol)}
+                <p className="font-mono text-2xl font-bold tracking-tight text-[#111827] tabular-nums">
+                  <AnimatedCounter
+                    value={totalAmount}
+                    currencySymbol={currencySymbol}
+                  />
                 </p>
               </div>
               <Button
@@ -713,7 +844,7 @@ export function BillingWorkspace({
                 size="lg"
                 onClick={handleGenerateBill}
                 disabled={isPending || lineItems.length === 0}
-                className="w-full sm:w-auto"
+                className="min-h-11 w-full bg-[#0F4C3A] px-6 font-semibold text-white transition-colors hover:bg-[#0B3B2D] sm:w-auto"
               >
                 {isPending ? (
                   <>
@@ -737,6 +868,6 @@ export function BillingWorkspace({
         items={createdItems}
         onCreateAnother={handleResetForm}
       />
-    </div>
+    </PageTransition>
   );
 }
