@@ -81,23 +81,23 @@ export function BusinessSettingsForm({
   return (
     <PageTransition className="space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#F4F4F5]">
           Settings
         </h1>
-        <p className="text-sm text-[#52525B]">
+        <p className="text-sm text-[#9CA3AF]">
           Manage your business profile and receipt contact details.
         </p>
       </div>
 
-      <Card className="max-w-2xl border-[#E4E4E0] bg-white">
+      <Card className="max-w-2xl rounded-lg border border-white/12 bg-[#0C251E]">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700">
+            <div className="flex size-9 items-center justify-center rounded-md border border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981]">
               <Building2 className="size-4" />
             </div>
             <div>
-              <CardTitle className="text-[#111827]">Business Profile</CardTitle>
-              <CardDescription className="text-[#52525B]">
+              <CardTitle className="font-bold text-[#F4F4F5]">Business Profile</CardTitle>
+              <CardDescription className="text-[#9CA3AF]">
                 These details appear automatically on your shared WhatsApp and SMS bill receipts.
               </CardDescription>
             </div>
@@ -167,7 +167,7 @@ export function BusinessSettingsForm({
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white transition-colors hover:bg-[#0B3B2D] sm:min-h-9 sm:w-auto"
+              className="min-h-11 w-full bg-[#10B981] font-mono text-xs font-bold uppercase tracking-wider text-[#042F2E] hover:bg-[#34D399] sm:min-h-9 sm:w-auto"
             >
               {isSubmitting ? (
                 <>

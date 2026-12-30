@@ -64,7 +64,7 @@ export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
       numericValue: data.totalRevenue,
       isCurrency: true,
       glassIcon: "trend-up",
-      valueClass: "text-[#059669]",
+      valueClass: "text-[#10B981]",
     },
     {
       key: "today",
@@ -72,7 +72,7 @@ export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
       numericValue: data.todaySales,
       isCurrency: true,
       glassIcon: "calendar-check",
-      valueClass: "text-[#111827]",
+      valueClass: "text-[#F59E0B]",
     },
     {
       key: "bills",
@@ -80,7 +80,7 @@ export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
       displayValue: String(data.totalBills),
       isCurrency: false,
       glassIcon: "hash",
-      valueClass: "text-[#111827]",
+      valueClass: "text-[#F4F4F5]",
     },
     {
       key: "catalog",
@@ -88,7 +88,7 @@ export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
       displayValue: `${data.totalCustomers} / ${data.totalProducts}`,
       isCurrency: false,
       glassIcon: "users-three",
-      valueClass: "text-[#111827]",
+      valueClass: "text-[#F4F4F5]",
     },
   ];
 
@@ -97,18 +97,18 @@ export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
       {/* Top Action Bar */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F4F4F5]">
             {labels.welcomeBack}
           </h1>
-          <p className="text-sm text-[#52525B]">{labels.subtitle}</p>
+          <p className="text-sm text-[#9CA3AF]">{labels.subtitle}</p>
         </div>
 
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <Link
             href="/billing/new"
             className={cn(
               buttonVariants({ size: "default" }),
-              "min-h-11 w-full bg-[#0F4C3A] font-semibold text-white transition-colors hover:bg-[#0B3B2D] sm:min-h-9 sm:w-auto"
+              "min-h-11 w-full bg-[#10B981] font-mono text-xs font-bold uppercase tracking-wider text-[#042F2E] hover:bg-[#34D399] sm:min-h-9 sm:w-auto"
             )}
           >
             <Plus className="mr-2 size-4" />
@@ -118,7 +118,7 @@ export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
             href="/products"
             className={cn(
               buttonVariants({ variant: "outline", size: "default" }),
-              "min-h-11 w-full border-[#E4E4E0] bg-white font-medium text-[#111827] hover:border-[#C8C8C2] hover:bg-zinc-50 sm:min-h-9 sm:w-auto"
+              "min-h-11 w-full border-white/12 font-mono text-xs font-semibold uppercase tracking-wider text-[#F4F4F5] hover:border-white/25 hover:bg-white/5 sm:min-h-9 sm:w-auto"
             )}
           >
             <Package className="mr-2 size-4" />
@@ -127,23 +127,24 @@ export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
         </div>
       </div>
 
-      {/* 4 Flat KPI Cards */}
+      {/* 4 Flat Hairline KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {metrics.map((metric) => (
-          <Card
-            key={metric.key}
-            className="border-[#E4E4E0] bg-white transition-colors hover:border-[#C8C8C2]"
-          >
+          <Card key={metric.key} className="rounded-lg border border-white/12 bg-[#0C251E] transition-colors hover:border-white/25">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+              <CardTitle className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
                 {metric.label}
               </CardTitle>
-              <GlassIcon name={metric.glassIcon} tone="neutral" size="sm" />
+              <GlassIcon
+                name={metric.glassIcon}
+                tone={metric.key === "revenue" ? "emerald" : metric.key === "today" ? "gold" : "neutral"}
+                size="sm"
+              />
             </CardHeader>
             <CardContent>
               <p
                 className={cn(
-                  "text-2xl font-bold tracking-tight tabular-nums",
+                  "font-mono text-2xl font-bold tracking-tight tabular-nums",
                   metric.valueClass
                 )}
               >
@@ -162,9 +163,9 @@ export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
       </div>
 
       {/* Recent Bills Section */}
-      <Card className="border-[#E4E4E0] bg-white">
+      <Card className="rounded-lg border border-white/12 bg-[#0C251E]">
         <CardHeader className="flex flex-row items-center justify-between gap-4 pb-4">
-          <CardTitle className="text-base font-semibold text-[#111827]">
+          <CardTitle className="font-mono text-xs font-bold uppercase tracking-wider text-[#F4F4F5]">
             {labels.recentBills}
           </CardTitle>
           {data.totalBills > 0 ? (
@@ -172,7 +173,7 @@ export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
               href="/bills"
               className={cn(
                 buttonVariants({ variant: "ghost", size: "sm" }),
-                "text-[#52525B] hover:bg-zinc-100 hover:text-[#111827]"
+                "text-[#9CA3AF] hover:bg-white/5 hover:text-[#F4F4F5]"
               )}
             >
               {labels.viewAllBills}
@@ -191,7 +192,7 @@ export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
                   href="/billing/new"
                   className={cn(
                     buttonVariants(),
-                    "bg-[#0F4C3A] text-white hover:bg-[#0B3B2D]"
+                    "bg-[#10B981] font-mono text-xs font-bold uppercase tracking-wider text-[#042F2E] hover:bg-[#34D399]"
                   )}
                 >
                   <Plus className="mr-2 size-4" />
@@ -201,20 +202,20 @@ export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
             />
           ) : (
             <>
-              <div className="hidden overflow-hidden rounded-lg border border-[#E4E4E0] md:block">
+              <div className="hidden overflow-hidden rounded-md border border-white/12 md:block">
                 <Table>
                   <TableHeader>
-                    <TableRow className="border-[#E4E4E0] bg-zinc-50/70 hover:bg-zinc-50/70">
-                      <TableHead className="w-[110px] text-[#52525B]">
+                    <TableRow className="border-white/12 bg-[#061511] hover:bg-[#061511]">
+                      <TableHead className="w-[110px] font-mono text-[11px] uppercase text-[#9CA3AF]">
                         {labels.billNumber}
                       </TableHead>
-                      <TableHead className="text-[#52525B]">
+                      <TableHead className="font-mono text-[11px] uppercase text-[#9CA3AF]">
                         {labels.customer}
                       </TableHead>
-                      <TableHead className="text-[#52525B]">
+                      <TableHead className="font-mono text-[11px] uppercase text-[#9CA3AF]">
                         {labels.date}
                       </TableHead>
-                      <TableHead className="text-right text-[#52525B]">
+                      <TableHead className="text-right font-mono text-[11px] uppercase text-[#9CA3AF]">
                         {labels.amount}
                       </TableHead>
                     </TableRow>
@@ -223,27 +224,27 @@ export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
                     {data.recentBills.map((bill) => (
                       <TableRow
                         key={bill.id}
-                        className="border-[#E4E4E0] hover:bg-zinc-50"
+                        className="border-white/10 hover:bg-white/[0.03]"
                       >
                         <TableCell>
-                          <span className="inline-flex items-center rounded bg-zinc-100 px-2 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
+                          <span className="inline-flex items-center rounded border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-xs font-bold text-[#F59E0B] tabular-nums">
                             #{bill.bill_number}
                           </span>
                         </TableCell>
                         <TableCell>
                           <div className="space-y-0.5">
-                            <p className="font-medium text-[#111827]">
+                            <p className="font-semibold text-[#F4F4F5]">
                               {bill.customer_name_snapshot}
                             </p>
-                            <p className="font-mono text-xs text-[#52525B] tabular-nums">
+                            <p className="font-mono text-xs text-[#9CA3AF] tabular-nums">
                               {bill.customer_phone_snapshot}
                             </p>
                           </div>
                         </TableCell>
-                        <TableCell className="text-sm text-[#52525B]">
+                        <TableCell className="text-sm text-[#9CA3AF]">
                           {formatBillDate(bill.created_at, locale)}
                         </TableCell>
-                        <TableCell className="text-right font-mono font-semibold text-[#059669] tabular-nums">
+                        <TableCell className="text-right font-mono font-bold text-[#10B981] tabular-nums">
                           {formatCurrency(bill.total_amount, currency)}
                         </TableCell>
                       </TableRow>
@@ -252,26 +253,26 @@ export function DashboardBento({ data, locale, labels }: DashboardBentoProps) {
                 </Table>
               </div>
 
-              <div className="divide-y divide-[#E4E4E0] rounded-lg border border-[#E4E4E0] md:hidden">
+              <div className="space-y-2 md:hidden">
                 {data.recentBills.map((bill) => (
                   <div
                     key={bill.id}
-                    className="flex items-center justify-between gap-3 p-3.5"
+                    className="flex items-center justify-between gap-3 rounded-md border border-white/12 bg-[#061511] p-3.5"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
+                        <span className="inline-flex items-center rounded border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-1.5 py-0.5 font-mono text-xs font-bold text-[#F59E0B] tabular-nums">
                           #{bill.bill_number}
                         </span>
-                        <span className="truncate text-sm font-semibold text-[#111827]">
+                        <span className="truncate text-sm font-semibold text-[#F4F4F5]">
                           {bill.customer_name_snapshot}
                         </span>
                       </div>
-                      <p className="text-xs text-[#52525B]">
+                      <p className="text-xs text-[#9CA3AF]">
                         {formatBillDate(bill.created_at, locale)}
                       </p>
                     </div>
-                    <p className="shrink-0 font-mono text-sm font-semibold text-[#059669] tabular-nums">
+                    <p className="shrink-0 font-mono text-sm font-bold text-[#10B981] tabular-nums">
                       {formatCurrency(bill.total_amount, currency)}
                     </p>
                   </div>

@@ -28,6 +28,165 @@
       "catalogDesc": "Keep your item prices and customer contacts organized in one place.",
       "sharingTitle": "WhatsApp & SMS",
       "sharingDesc": "Send clean text receipts directly from your phone at zero extra cost."
+    },
+    "chapters": {
+      "intro": {
+        "eyebrow": "BILLING MADE SIMPLE",
+        "tagline": "Fast itemized bills. Zero mess. Built for everyday shops.",
+        "scrollCue": "Scroll to Explore"
+      },
+      "railLabel": "Scroll to fade chapters",
+      "scrollNext": "Scroll to fade next",
+      "previewLabel": "Preview",
+      "simBadge": "Simulated Demo",
+      "simHeader": "LIVE PREVIEW · #BILL-001",
+      "simChipMath": "INSTANT MATH",
+      "simChipCurrency": "₹ INR · IST",
+      "simGrandTotal": "Grand Total",
+      "simGenerate": "Generate Receipt",
+      "simReset": "Reset Demo",
+      "simReceiptTitle": "Receipt Preview",
+      "simReceiptReady": "Ready to share via WhatsApp or SMS",
+      "simItem1": "Rice 5kg",
+      "simItem2": "Sunflower Oil 1L",
+      "simItem3": "Sugar 2kg",
+      "ch1": {
+        "kicker": "01 // MODERN COUNTER BILLING",
+        "title": "Fast. Clear. Built for shops.",
+        "accent": "Paper fails. Billing shouldn't.",
+        "description": "A lightweight, mobile-first billing workspace for small businesses — create itemized bills, track customers, and send digital receipts at zero extra cost.",
+        "footerTag": "01 // OPENING // FAST COUNTER BILLING"
+      },
+      "ch2": {
+        "kicker": "02 // WHY DO PAPER BILLS SLOW YOU DOWN?",
+        "title": "Why? Handwritten ledgers lose time.",
+        "accent": "Mistakes happen at the counter.",
+        "footerTag": "02 // PROBLEM // MANUAL LEDGER FRICTION",
+        "tabs": {
+          "paper": "Paper Notebook",
+          "sheet": "Spreadsheet",
+          "billzy": "Billzy"
+        },
+        "cols": {
+          "speed": "Billing Speed",
+          "accuracy": "Calculation Accuracy",
+          "sharing": "Receipt Sharing"
+        },
+        "paper": {
+          "speed": "Slow manual writing per item",
+          "accuracy": "Risk of addition & copy mistakes",
+          "sharing": "Handwritten slip — easily lost"
+        },
+        "sheet": {
+          "speed": "Awkward to edit on mobile phones",
+          "accuracy": "Easy to break formulas or rows",
+          "sharing": "Requires exporting files to send"
+        },
+        "billzy": {
+          "speed": "Tap catalog items, done in seconds",
+          "accuracy": "Automatic sequential #1, #2 & ₹ math",
+          "sharing": "One-tap Send via WhatsApp & SMS"
+        }
+      },
+      "ch3": {
+        "kicker": "03 // REAL-TIME ITEMIZED BILLING",
+        "title": "Pick items. Auto total. Done.",
+        "accent": "Sequential #1, #2, #3 · Instant math.",
+        "footerTag": "03 // ENGINE // SEQUENTIAL #1, #2, #3",
+        "tabs": {
+          "add": "Add Item",
+          "qty": "Edit Qty",
+          "total": "Final Total"
+        },
+        "captions": {
+          "add": "Tap any product from your searchable catalog to add a line item.",
+          "qty": "Adjust quantities or tweak unit prices directly at the counter.",
+          "total": "Sequential #bill_number assigned automatically with exact snapshot."
+        },
+        "status": "Bill #12 · Live Total"
+      },
+      "ch4": {
+        "kicker": "04 // NO EXTRA MESSAGING FEES",
+        "title": "One tap. Sent to the customer.",
+        "accent": "WhatsApp · SMS · No extra fees.",
+        "footerTag": "04 // RECEIPTS // WHATSAPP & SMS SHARING",
+        "tabs": {
+          "whatsapp": "WhatsApp",
+          "sms": "SMS",
+          "both": "Both"
+        },
+        "lanes": {
+          "whatsapp": "Send via WhatsApp",
+          "whatsappDesc": "Opens WhatsApp with the customer's number and ready-made receipt.",
+          "sms": "Send via SMS",
+          "smsDesc": "Works on any phone with no extra messaging fees or approvals.",
+          "both": "Clean Text Receipt",
+          "bothDesc": "Neat itemized bill with your shop name, bill number, and ₹ total."
+        }
+      },
+      "ch5": {
+        "kicker": "05 // EVERYTHING ORGANIZED",
+        "title": "Products. Customers. History.",
+        "accent": "English · తెలుగు · हिन्दी.",
+        "footerTag": "05 // WORKSPACE // ENGLISH · తెలుగు · हिन्दी",
+        "inspectorLabel": "Selected Workflow",
+        "items": {
+          "products": {
+            "title": "Product Catalog",
+            "desc": "Searchable item list with ₹ unit prices.",
+            "detail": "Add, edit, or delete products anytime. Existing bills keep their exact price snapshot."
+          },
+          "customers": {
+            "title": "Customer Directory",
+            "desc": "Save contacts and view per-customer history.",
+            "detail": "Quick-select returning shoppers during billing and inspect all their past bills in one place."
+          },
+          "bills": {
+            "title": "Bill History Filters",
+            "desc": "Search by #number, name, or phone.",
+            "detail": "Filter your records by Today, Last 7 Days, This Month, or All Time and re-share any receipt."
+          },
+          "totals": {
+            "title": "Today's Sales",
+            "desc": "Live daily sales and bill counts.",
+            "detail": "See your shop's total revenue, today's sales, and recent bills updated automatically."
+          }
+        }
+      },
+      "ch6": {
+        "kicker": "06 // BUILT FOR EVERYDAY BUSINESS",
+        "title": "Your shop. Your records. Always private.",
+        "accent": "Start billing today.",
+        "footerTag": "06 // READY // START BILLING TODAY",
+        "primaryCta": "Create Free Account",
+        "roleLabel": "Benefit",
+        "cards": {
+          "instant": {
+            "title": "Instant Bills",
+            "desc": "Create clean itemized bills in seconds at the counter."
+          },
+          "private": {
+            "title": "Private Records",
+            "desc": "Only you can see your shop's customers, products, and daily sales."
+          },
+          "language": {
+            "title": "Your Language",
+            "desc": "Switch smoothly between English, Telugu, and Hindi anytime."
+          },
+          "share": {
+            "title": "WhatsApp & SMS",
+            "desc": "Send neat receipts straight to your customer's phone in one tap."
+          },
+          "mobile": {
+            "title": "Phone Friendly",
+            "desc": "Works smoothly on your phone, tablet, or counter laptop."
+          },
+          "free": {
+            "title": "Free to Start",
+            "desc": "No complicated setup or expensive billing machines needed."
+          }
+        }
+      }
     }
   },
   "auth": {

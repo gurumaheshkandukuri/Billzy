@@ -1,5 +1,6 @@
 "use client";
 
+import { useId, useState, useTransition } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Languages } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -24,47 +25,67 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   const pathname = usePathname();
   const t = useTranslations("common");
   const prefersReduced = useReducedMotion();
+  const instanceId = useId();
+  const [, startTransition] = useTransition();
+  const [optimisticLocale, setOptimisticLocale] = useState<Locale | null>(null);
+
+  const activeLocale = optimisticLocale ?? locale;
 
   function handleSelect(nextLocale: Locale) {
-    if (nextLocale === locale) return;
-    router.replace(pathname, { locale: nextLocale });
+    if (nextLocale === locale) {
+      setOptimisticLocale(null);
+      return;
+    }
+    setOptimisticLocale(nextLocale);
+    startTransition(() => {
+      router.replace(pathname, { locale: nextLocale });
+    });
   }
 
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1 rounded-lg border border-[#E4E4E0] bg-white p-1",
+        "inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 p-0.5",
         className
       )}
       role="group"
       aria-label={t("selectLanguage")}
     >
       <span
-        className="flex items-center px-2 text-[#52525B]"
+        className="flex items-center px-1.5 text-zinc-400"
         aria-hidden="true"
       >
-        <Languages className="size-4" />
+        <Languages className="size-3.5" />
       </span>
       {LOCALE_OPTIONS.map((option) => {
-        const isActive = option.code === locale;
+        const isActive = option.code === activeLocale;
         return (
           <button
             key={option.code}
             type="button"
             onClick={() => handleSelect(option.code)}
             aria-pressed={isActive}
-            className={cn(
-              "relative min-h-11 rounded-md px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C3A] sm:min-h-8 sm:px-2.5",
+            style={
               isActive
-                ? "text-white"
-                : "text-[#52525B] hover:text-[#111827]"
+                ? { color: "var(--ch-accent-ink, #042F2E)" }
+                : undefined
+            }
+            className={cn(
+              "relative min-h-9 px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ch-accent,#10B981)] sm:min-h-[30px]",
+              isActive
+                ? "font-semibold"
+                : "font-medium text-zinc-300 hover:text-white"
             )}
           >
             {isActive ? (
               <motion.span
-                layoutId="lang-pill"
+                layoutId={`lang-pill-${instanceId}`}
                 transition={prefersReduced ? { duration: 0 } : SNAPPY_SPRING}
-                className="absolute inset-0 rounded-md bg-[#0F4C3A]"
+                style={{
+                  backgroundColor: "var(--ch-accent, #10B981)",
+                  borderRadius: "var(--ch-radius, 4px)",
+                }}
+                className="absolute inset-0 transition-colors duration-300"
               />
             ) : null}
             <span className="relative z-10">{option.label}</span>

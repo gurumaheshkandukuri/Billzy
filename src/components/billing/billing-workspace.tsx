@@ -265,46 +265,46 @@ export function BillingWorkspace({
     <PageTransition className="space-y-6 pb-28 md:pb-8">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F4F4F5]">
             {t("title")}
           </h1>
-          <p className="text-sm text-[#52525B]">{t("subtitle")}</p>
+          <p className="text-sm text-[#9CA3AF]">{t("subtitle")}</p>
         </div>
 
         {/* Clean 3-Step Journey Progress Stepper */}
         <div
-          className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-[#E4E4E0] bg-white px-3 py-2 text-xs font-medium"
+          className="inline-flex flex-wrap items-center gap-2 rounded-md border border-white/12 bg-[#061511] px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider"
           aria-label="Billing progress"
         >
           <div className="flex items-center gap-1.5">
             <span
               className={cn(
-                "flex size-5 items-center justify-center rounded-full text-[11px] font-semibold",
+                "flex size-5 items-center justify-center rounded text-[11px] font-bold",
                 hasCustomerReady
-                  ? "bg-[#059669] text-white"
-                  : "bg-zinc-100 text-[#111827]"
+                  ? "bg-[#10B981] text-[#042F2E]"
+                  : "border border-white/20 text-[#F4F4F5]"
               )}
             >
               {hasCustomerReady ? <Check className="size-3" /> : "1"}
             </span>
             <span
               className={cn(
-                hasCustomerReady ? "font-semibold text-[#059669]" : "text-[#111827]"
+                hasCustomerReady ? "text-[#10B981]" : "text-[#F4F4F5]"
               )}
             >
               Customer
             </span>
           </div>
 
-          <span className="h-px w-4 bg-[#E4E4E0]" aria-hidden="true" />
+          <span className="h-px w-4 bg-white/15" aria-hidden="true" />
 
           <div className="flex items-center gap-1.5">
             <span
               className={cn(
-                "flex size-5 items-center justify-center rounded-full text-[11px] font-semibold",
+                "flex size-5 items-center justify-center rounded text-[11px] font-bold",
                 hasItemsReady
-                  ? "bg-[#059669] text-white"
-                  : "bg-zinc-100 text-[#52525B]"
+                  ? "bg-[#10B981] text-[#042F2E]"
+                  : "border border-white/15 text-[#9CA3AF]"
               )}
             >
               {hasItemsReady ? <Check className="size-3" /> : "2"}
@@ -312,34 +312,32 @@ export function BillingWorkspace({
             <span
               className={cn(
                 hasItemsReady
-                  ? "font-semibold text-[#059669]"
+                  ? "text-[#10B981]"
                   : hasCustomerReady
-                    ? "text-[#111827]"
-                    : "text-[#52525B]"
+                    ? "text-[#F4F4F5]"
+                    : "text-[#9CA3AF]"
               )}
             >
               Items
             </span>
           </div>
 
-          <span className="h-px w-4 bg-[#E4E4E0]" aria-hidden="true" />
+          <span className="h-px w-4 bg-white/15" aria-hidden="true" />
 
           <div className="flex items-center gap-1.5">
             <span
               className={cn(
-                "flex size-5 items-center justify-center rounded-full text-[11px] font-semibold",
+                "flex size-5 items-center justify-center rounded text-[11px] font-bold",
                 isReadyToSave
-                  ? "bg-[#0F4C3A] text-white"
-                  : "bg-zinc-100 text-[#52525B]"
+                  ? "bg-[#F59E0B] text-[#042F2E]"
+                  : "border border-white/15 text-[#9CA3AF]"
               )}
             >
               3
             </span>
             <span
               className={cn(
-                isReadyToSave
-                  ? "font-semibold text-[#0F4C3A]"
-                  : "text-[#52525B]"
+                isReadyToSave ? "text-[#F59E0B]" : "text-[#9CA3AF]"
               )}
             >
               Total &amp; Save
@@ -351,7 +349,7 @@ export function BillingWorkspace({
       {formError ? (
         <div
           role="alert"
-          className="rounded-lg border border-[#DC2626]/30 bg-red-50 px-4 py-3 text-sm text-[#DC2626]"
+          className="rounded-md border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-3 text-sm font-medium text-[#EF4444]"
         >
           {formError}
         </div>
@@ -360,20 +358,20 @@ export function BillingWorkspace({
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-5">
           {/* Customer Selection */}
-          <Card className="border-[#E4E4E0] bg-white">
+          <Card className="rounded-lg border border-white/12 bg-[#0C251E]">
             <CardHeader className="space-y-3 pb-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle className="text-base font-semibold text-[#111827]">
+                <CardTitle className="font-mono text-xs font-bold uppercase tracking-wider text-[#F4F4F5]">
                   {t("selectCustomer")}
                 </CardTitle>
-                <div className="inline-flex rounded-lg border border-[#E4E4E0] bg-zinc-50 p-0.5">
+                <div className="inline-flex rounded-md border border-white/12 bg-[#061511] p-0.5">
                   <button
                     type="button"
                     onClick={() => setCustomerMode("existing")}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
                       customerMode === "existing"
-                        ? "bg-white text-[#111827] shadow-xs"
-                        : "text-[#52525B] hover:text-[#111827]"
+                        ? "bg-[#10B981] text-[#042F2E]"
+                        : "text-[#9CA3AF] hover:text-[#F4F4F5]"
                     }`}
                   >
                     <UserCheck className="size-3.5" />
@@ -385,10 +383,10 @@ export function BillingWorkspace({
                       setCustomerMode("new");
                       setSelectedCustomer(null);
                     }}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
                       customerMode === "new"
-                        ? "bg-white text-[#111827] shadow-xs"
-                        : "text-[#52525B] hover:text-[#111827]"
+                        ? "bg-[#10B981] text-[#042F2E]"
+                        : "text-[#9CA3AF] hover:text-[#F4F4F5]"
                     }`}
                   >
                     <UserPlus className="size-3.5" />
@@ -400,12 +398,12 @@ export function BillingWorkspace({
             <CardContent className="space-y-3">
               {customerMode === "existing" ? (
                 selectedCustomer ? (
-                  <div className="flex items-center justify-between gap-3 rounded-lg border border-[#E4E4E0] bg-zinc-50 p-3">
+                  <div className="flex items-center justify-between gap-3 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 p-3">
                     <div className="min-w-0">
-                      <p className="truncate font-semibold text-[#111827]">
+                      <p className="truncate font-semibold text-[#F4F4F5]">
                         {selectedCustomer.name}
                       </p>
-                      <p className="font-mono text-xs text-[#52525B] tabular-nums">
+                      <p className="font-mono text-xs text-[#9CA3AF] tabular-nums">
                         {selectedCustomer.phone}
                       </p>
                     </div>
@@ -422,7 +420,7 @@ export function BillingWorkspace({
                   <div className="space-y-3">
                     <div className="relative">
                       <Search
-                        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#52525B]"
+                        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#9CA3AF]"
                         aria-hidden="true"
                       />
                       <Input
@@ -434,7 +432,7 @@ export function BillingWorkspace({
                       />
                     </div>
                     {filteredCustomers.length === 0 ? (
-                      <p className="py-2 text-xs text-[#52525B]">
+                      <p className="py-2 text-xs text-[#9CA3AF]">
                         {t("noCustomersFound")}
                       </p>
                     ) : (
@@ -447,12 +445,12 @@ export function BillingWorkspace({
                               setSelectedCustomer(customer);
                               setFormError(null);
                             }}
-                            className="flex w-full items-center justify-between rounded-lg border border-[#E4E4E0] bg-white px-3 py-2 text-left text-sm transition-colors hover:border-[#C8C8C2] hover:bg-zinc-50"
+                            className="flex w-full items-center justify-between rounded-md border border-white/12 bg-[#061511] px-3 py-2 text-left text-sm transition-colors hover:border-white/25 hover:bg-white/[0.04]"
                           >
-                            <span className="truncate font-medium text-[#111827]">
+                            <span className="truncate font-semibold text-[#F4F4F5]">
                               {customer.name}
                             </span>
-                            <span className="ml-2 shrink-0 font-mono text-xs text-[#52525B] tabular-nums">
+                            <span className="ml-2 shrink-0 font-mono text-xs text-[#9CA3AF] tabular-nums">
                               {customer.phone}
                             </span>
                           </button>
@@ -504,20 +502,20 @@ export function BillingWorkspace({
           </Card>
 
           {/* Product Picker */}
-          <Card className="border-[#E4E4E0] bg-white">
+          <Card className="rounded-lg border border-white/12 bg-[#0C251E]">
             <CardHeader className="pb-4">
-              <CardTitle className="text-base font-semibold text-[#111827]">
+              <CardTitle className="font-mono text-xs font-bold uppercase tracking-wider text-[#F4F4F5]">
                 {t("addProduct")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {initialProducts.length === 0 ? (
-                <p className="text-sm text-[#52525B]">{t("emptyCatalog")}</p>
+                <p className="text-sm text-[#9CA3AF]">{t("emptyCatalog")}</p>
               ) : (
                 <>
                   <div className="relative">
                     <Search
-                      className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#52525B]"
+                      className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#9CA3AF]"
                       aria-hidden="true"
                     />
                     <Input
@@ -529,7 +527,7 @@ export function BillingWorkspace({
                     />
                   </div>
                   {filteredProducts.length === 0 ? (
-                    <p className="py-2 text-xs text-[#52525B]">
+                    <p className="py-2 text-xs text-[#9CA3AF]">
                       {t("noProductsFound")}
                     </p>
                   ) : (
@@ -539,12 +537,12 @@ export function BillingWorkspace({
                           key={product.id}
                           type="button"
                           onClick={() => handleAddProduct(product)}
-                          className="flex items-center justify-between gap-3 rounded-lg border border-[#E4E4E0] bg-white px-3 py-2 text-left text-sm transition-colors hover:border-[#C8C8C2] hover:bg-zinc-50 active:scale-[0.99]"
+                          className="flex items-center justify-between gap-3 rounded-md border border-white/12 bg-[#061511] px-3 py-2 text-left text-sm transition-colors hover:border-[#10B981]/50 hover:bg-white/[0.04]"
                         >
-                          <span className="truncate font-medium text-[#111827]">
+                          <span className="truncate font-semibold text-[#F4F4F5]">
                             {product.name}
                           </span>
-                          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-semibold text-[#0F4C3A] tabular-nums">
+                          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-bold text-[#10B981] tabular-nums">
                             {formatCurrency(product.price, currencySymbol)}
                             <Plus className="size-3.5" />
                           </span>
@@ -560,14 +558,14 @@ export function BillingWorkspace({
 
         {/* Line Items & Total */}
         <div className="space-y-4 lg:col-span-7">
-          <Card className="border-[#E4E4E0] bg-white">
+          <Card className="rounded-lg border border-white/12 bg-[#0C251E]">
             <CardHeader className="flex flex-row items-center justify-between pb-4">
-              <CardTitle className="text-base font-semibold text-[#111827]">
+              <CardTitle className="font-mono text-xs font-bold uppercase tracking-wider text-[#F4F4F5]">
                 {t("itemsTitle")}
               </CardTitle>
               <Badge
                 variant="secondary"
-                className="bg-zinc-100 font-mono text-[#111827] tabular-nums"
+                className="border border-white/12 bg-[#061511] font-mono text-[#F59E0B] tabular-nums"
               >
                 {lineItems.length}
               </Badge>
@@ -826,13 +824,13 @@ export function BillingWorkspace({
           </Card>
 
           {/* Final Amount & Generate Action */}
-          <div className="sticky bottom-16 z-20 rounded-xl border border-[#E4E4E0] bg-white p-4 shadow-sm md:static">
+          <div className="sticky bottom-16 z-20 rounded-lg border border-white/15 bg-[#0C251E] p-4 md:static">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-0.5">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#52525B]">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
                   {t("finalAmount")}
                 </p>
-                <p className="font-mono text-2xl font-bold tracking-tight text-[#111827] tabular-nums">
+                <p className="font-mono text-2xl font-bold tracking-tight text-[#10B981] tabular-nums">
                   <AnimatedCounter
                     value={totalAmount}
                     currencySymbol={currencySymbol}
@@ -844,7 +842,7 @@ export function BillingWorkspace({
                 size="lg"
                 onClick={handleGenerateBill}
                 disabled={isPending || lineItems.length === 0}
-                className="min-h-11 w-full bg-[#0F4C3A] px-6 font-semibold text-white transition-colors hover:bg-[#0B3B2D] sm:w-auto"
+                className="min-h-12 w-full bg-[#10B981] px-6 font-mono text-xs font-bold uppercase tracking-wider text-[#042F2E] hover:bg-[#34D399] sm:w-auto"
               >
                 {isPending ? (
                   <>

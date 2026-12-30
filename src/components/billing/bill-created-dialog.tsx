@@ -80,17 +80,17 @@ export function BillCreatedDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto border-[#E4E4E0] bg-white text-[#111827] sm:max-w-md">
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-lg border border-white/15 bg-[#0C251E] text-[#F4F4F5] sm:max-w-md">
         <DialogHeader className="space-y-2">
           <div className="flex items-center gap-3">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#ECF5F2] text-[#059669]">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981]">
               <CheckCircle2 className="size-5" />
             </div>
             <div>
-              <DialogTitle className="text-[#111827]">
+              <DialogTitle className="font-bold text-[#F4F4F5]">
                 {t("billCreated")}
               </DialogTitle>
-              <DialogDescription className="text-[#52525B]">
+              <DialogDescription className="text-[#9CA3AF]">
                 {t("billCreatedSubtitle")}
               </DialogDescription>
             </div>
@@ -98,7 +98,7 @@ export function BillCreatedDialog({
         </DialogHeader>
 
         {/* Matte Thermal Paper Receipt Preview */}
-        <div className="space-y-3 rounded-lg border border-dashed border-zinc-300 bg-[#FAF9F6] p-4 text-sm">
+        <div className="space-y-3 rounded-md border border-dashed border-zinc-300 bg-[#FAF9F6] p-4 text-sm text-zinc-900 shadow-xs">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="truncate font-semibold text-[#111827]">

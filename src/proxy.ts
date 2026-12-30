@@ -46,6 +46,10 @@ function matchesPrefix(path: string, prefixes: readonly string[]): boolean {
 }
 
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith("/auth/callback")) {
+    return NextResponse.next();
+  }
+
   const i18nResponse = handleI18nRouting(request);
 
   if (

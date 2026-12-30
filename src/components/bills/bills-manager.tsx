@@ -100,10 +100,10 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
     <PageTransition className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F4F4F5]">
             Bills
           </h1>
-          <p className="text-sm text-[#52525B]">
+          <p className="text-sm text-[#9CA3AF]">
             Search past bills, inspect itemized receipts, and share via WhatsApp or SMS.
           </p>
         </div>
@@ -112,7 +112,7 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
           href="/billing/new"
           className={cn(
             buttonVariants(),
-            "min-h-11 w-full bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3B2D] sm:min-h-9 sm:w-auto"
+            "min-h-11 w-full bg-[#10B981] font-mono text-xs font-bold uppercase tracking-wider text-[#042F2E] hover:bg-[#34D399] sm:min-h-9 sm:w-auto"
           )}
         >
           <Plus className="mr-2 size-4" />
@@ -135,7 +135,7 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
         </div>
 
         <div
-          className="flex flex-wrap items-center gap-1.5"
+          className="inline-flex flex-wrap items-center gap-1 rounded-md border border-white/12 bg-[#061511] p-1"
           role="group"
           aria-label="Filter bills by date"
         >
@@ -148,10 +148,10 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
                 onClick={() => setDateFilter(option.value)}
                 aria-pressed={active}
                 className={cn(
-                  "rounded-md border px-3 py-2 text-xs font-medium transition-colors",
+                  "rounded px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors",
                   active
-                    ? "border-[#0F4C3A] bg-[#0F4C3A] text-white"
-                    : "border-[#E4E4E0] bg-white text-[#52525B] hover:border-[#C8C8C2] hover:bg-zinc-50 hover:text-[#111827]"
+                    ? "bg-[#10B981] text-[#042F2E]"
+                    : "text-[#9CA3AF] hover:text-[#F4F4F5]"
                 )}
               >
                 {option.label}
@@ -182,17 +182,17 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
       ) : (
         <>
           {/* Desktop Table */}
-          <div className="hidden overflow-hidden rounded-xl border border-[#E4E4E0] bg-white md:block">
+          <div className="hidden overflow-hidden rounded-lg border border-white/12 bg-[#0C251E] md:block">
             <Table>
               <TableHeader>
-                <TableRow className="border-[#E4E4E0] bg-zinc-50/70 hover:bg-zinc-50/70">
-                  <TableHead className="text-[#52525B]">Bill No.</TableHead>
-                  <TableHead className="text-[#52525B]">Customer</TableHead>
-                  <TableHead className="text-[#52525B]">Date</TableHead>
-                  <TableHead className="text-right text-[#52525B]">
+                <TableRow className="border-white/12 bg-[#061511] hover:bg-[#061511]">
+                  <TableHead className="font-mono text-[11px] uppercase text-[#9CA3AF]">Bill No.</TableHead>
+                  <TableHead className="font-mono text-[11px] uppercase text-[#9CA3AF]">Customer</TableHead>
+                  <TableHead className="font-mono text-[11px] uppercase text-[#9CA3AF]">Date</TableHead>
+                  <TableHead className="text-right font-mono text-[11px] uppercase text-[#9CA3AF]">
                     Total
                   </TableHead>
-                  <TableHead className="text-right text-[#52525B]">
+                  <TableHead className="text-right font-mono text-[11px] uppercase text-[#9CA3AF]">
                     Actions
                   </TableHead>
                 </TableRow>
@@ -201,25 +201,25 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
                 {filteredBills.map((bill) => (
                   <TableRow
                     key={bill.id}
-                    className="border-[#E4E4E0] hover:bg-zinc-50"
+                    className="border-white/10 hover:bg-white/[0.03]"
                   >
                     <TableCell>
-                      <span className="inline-flex items-center rounded bg-zinc-100 px-2 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
+                      <span className="inline-flex items-center rounded border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-xs font-bold text-[#F59E0B] tabular-nums">
                         #{bill.bill_number}
                       </span>
                     </TableCell>
                     <TableCell>
-                      <div className="font-medium text-[#111827]">
+                      <div className="font-semibold text-[#F4F4F5]">
                         {bill.customer_name_snapshot}
                       </div>
-                      <div className="font-mono text-xs text-[#52525B] tabular-nums">
+                      <div className="font-mono text-xs text-[#9CA3AF] tabular-nums">
                         {bill.customer_phone_snapshot}
                       </div>
                     </TableCell>
-                    <TableCell className="text-[#52525B]">
+                    <TableCell className="text-[#9CA3AF]">
                       {formatBillDate(bill.created_at)}
                     </TableCell>
-                    <TableCell className="text-right font-mono font-semibold text-[#059669] tabular-nums">
+                    <TableCell className="text-right font-mono font-bold text-[#10B981] tabular-nums">
                       {formatCurrency(bill.total_amount, currencySymbol)}
                     </TableCell>
                     <TableCell className="text-right">
@@ -227,9 +227,8 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
                         variant="outline"
                         size="sm"
                         onClick={() => setSelectedBill(bill)}
-                        className="border-[#E4E4E0] bg-white text-[#111827] hover:bg-zinc-50"
                       >
-                        <Eye className="mr-1.5 size-3.5 text-[#52525B]" />
+                        <Eye className="mr-1.5 size-3.5 text-[#9CA3AF]" />
                         View &amp; Share
                       </Button>
                     </TableCell>
@@ -240,26 +239,26 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
           </div>
 
           {/* Mobile Cards */}
-          <div className="divide-y divide-[#E4E4E0] rounded-xl border border-[#E4E4E0] bg-white md:hidden">
+          <div className="space-y-2.5 md:hidden">
             {filteredBills.map((bill) => (
-              <div key={bill.id} className="p-4">
+              <div key={bill.id} className="rounded-lg border border-white/12 bg-[#0C251E] p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 space-y-1">
-                    <span className="inline-flex items-center rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
+                    <span className="inline-flex items-center rounded border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-1.5 py-0.5 font-mono text-xs font-bold text-[#F59E0B] tabular-nums">
                       #{bill.bill_number}
                     </span>
-                    <p className="truncate text-sm font-semibold text-[#111827]">
+                    <p className="truncate text-sm font-semibold text-[#F4F4F5]">
                       {bill.customer_name_snapshot}
                     </p>
-                    <p className="font-mono text-xs text-[#52525B] tabular-nums">
+                    <p className="font-mono text-xs text-[#9CA3AF] tabular-nums">
                       {bill.customer_phone_snapshot}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="font-mono text-sm font-bold text-[#059669] tabular-nums">
+                    <p className="font-mono text-sm font-bold text-[#10B981] tabular-nums">
                       {formatCurrency(bill.total_amount, currencySymbol)}
                     </p>
-                    <p className="text-[11px] text-[#52525B]">
+                    <p className="text-[11px] text-[#9CA3AF]">
                       {formatBillDate(bill.created_at)}
                     </p>
                   </div>
@@ -269,10 +268,10 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="w-full border-[#E4E4E0] bg-white text-[#111827] hover:bg-zinc-50"
+                    className="w-full"
                     onClick={() => setSelectedBill(bill)}
                   >
-                    <Eye className="mr-1.5 size-3.5 text-[#52525B]" />
+                    <Eye className="mr-1.5 size-3.5 text-[#9CA3AF]" />
                     View &amp; Share
                   </Button>
                 </div>

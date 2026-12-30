@@ -54,14 +54,14 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
     <PageTransition className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F4F4F5]">
             {t("title")}
           </h1>
-          <p className="text-sm text-[#52525B]">{t("subtitle")}</p>
+          <p className="text-sm text-[#9CA3AF]">{t("subtitle")}</p>
         </div>
         <Button
           onClick={handleOpenAdd}
-          className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3B2D] sm:min-h-9 sm:w-auto"
+          className="min-h-11 w-full bg-[#10B981] font-mono text-xs font-bold uppercase tracking-wider text-[#042F2E] hover:bg-[#34D399] sm:min-h-9 sm:w-auto"
         >
           <Plus className="mr-2 size-4" />
           {t("addProduct")}
@@ -101,15 +101,15 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
         <EmptyState icon={Search} title={t("noSearchResults")} />
       ) : (
         <>
-          <div className="hidden overflow-hidden rounded-xl border border-[#E4E4E0] bg-white md:block">
+          <div className="hidden overflow-hidden rounded-lg border border-white/12 bg-[#0C251E] md:block">
             <Table>
               <TableHeader>
-                <TableRow className="border-[#E4E4E0] bg-zinc-50/70 hover:bg-zinc-50/70">
-                  <TableHead className="text-[#52525B]">{t("productName")}</TableHead>
-                  <TableHead className="text-right text-[#52525B]">
+                <TableRow className="border-white/12 bg-[#061511] hover:bg-[#061511]">
+                  <TableHead className="font-mono text-[11px] uppercase text-[#9CA3AF]">{t("productName")}</TableHead>
+                  <TableHead className="text-right font-mono text-[11px] uppercase text-[#9CA3AF]">
                     {t("unitPrice")}
                   </TableHead>
-                  <TableHead className="w-[140px] text-right text-[#52525B]">
+                  <TableHead className="w-[140px] text-right font-mono text-[11px] uppercase text-[#9CA3AF]">
                     {t("actions")}
                   </TableHead>
                 </TableRow>
@@ -118,31 +118,29 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
                 {filteredProducts.map((product) => (
                   <TableRow
                     key={product.id}
-                    className="border-[#E4E4E0] hover:bg-zinc-50"
+                    className="border-white/10 hover:bg-white/[0.03]"
                   >
-                    <TableCell className="font-medium text-[#111827]">
+                    <TableCell className="font-semibold text-[#F4F4F5]">
                       {product.name}
                     </TableCell>
-                    <TableCell className="text-right font-mono font-semibold text-[#059669] tabular-nums">
+                    <TableCell className="text-right font-mono font-bold text-[#10B981] tabular-nums">
                       {formatCurrency(product.price)}
                     </TableCell>
                     <TableCell className="text-right">
-                      <div className="inline-flex items-center justify-end gap-1">
+                      <div className="inline-flex items-center justify-end gap-1.5">
                         <Button
-                          variant="ghost"
+                          variant="outline"
                           size="icon-sm"
                           onClick={() => handleOpenEdit(product)}
                           aria-label={`${t("editProduct")}: ${product.name}`}
-                          className="text-[#52525B] hover:bg-zinc-100 hover:text-[#111827]"
                         >
                           <Pencil className="size-4" />
                         </Button>
                         <Button
-                          variant="ghost"
+                          variant="destructive"
                           size="icon-sm"
                           onClick={() => setDeletingProduct(product)}
                           aria-label={`${t("deleteProduct")}: ${product.name}`}
-                          className="text-[#DC2626] hover:bg-red-50 hover:text-[#DC2626]"
                         >
                           <Trash2 className="size-4" />
                         </Button>
@@ -154,36 +152,34 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
             </Table>
           </div>
 
-          <div className="divide-y divide-[#E4E4E0] rounded-xl border border-[#E4E4E0] bg-white md:hidden">
+          <div className="space-y-2.5 md:hidden">
             {filteredProducts.map((product) => (
               <div
                 key={product.id}
-                className="flex items-center justify-between gap-3 p-4"
+                className="flex items-center justify-between gap-3 rounded-lg border border-white/12 bg-[#0C251E] p-4"
               >
                 <div className="min-w-0 space-y-1">
-                  <p className="truncate font-semibold text-[#111827]">
+                  <p className="truncate font-semibold text-[#F4F4F5]">
                     {product.name}
                   </p>
-                  <p className="font-mono text-sm font-semibold text-[#059669] tabular-nums">
+                  <p className="font-mono text-sm font-bold text-[#10B981] tabular-nums">
                     {formatCurrency(product.price)}
                   </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-1.5">
+                <div className="flex shrink-0 items-center gap-2">
                   <Button
                     variant="outline"
                     size="icon-sm"
                     onClick={() => handleOpenEdit(product)}
                     aria-label={`${t("editProduct")}: ${product.name}`}
-                    className="border-[#E4E4E0] bg-white text-[#111827] hover:bg-zinc-50"
                   >
                     <Pencil className="size-4" />
                   </Button>
                   <Button
-                    variant="outline"
+                    variant="destructive"
                     size="icon-sm"
                     onClick={() => setDeletingProduct(product)}
                     aria-label={`${t("deleteProduct")}: ${product.name}`}
-                    className="border-[#E4E4E0] bg-white text-[#DC2626] hover:bg-red-50"
                   >
                     <Trash2 className="size-4" />
                   </Button>

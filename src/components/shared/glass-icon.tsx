@@ -119,19 +119,19 @@ const ICON_MAP: Record<GlassIconName, PhosphorIcon> = {
 };
 
 const TONE_CLASS: Record<GlassIconTone, string> = {
-  neutral: "bg-zinc-100 text-zinc-700",
-  emerald: "bg-[#ECF5F2] text-[#0F4C3A]",
-  gold: "bg-zinc-100 text-zinc-700",
-  teal: "bg-zinc-100 text-zinc-700",
-  whatsapp: "bg-emerald-50 text-[#16A34A]",
-  sms: "bg-sky-50 text-[#0369A1]",
-  danger: "bg-red-50 text-[#DC2626]",
+  neutral: "border border-white/12 bg-white/5 text-[#9CA3AF]",
+  emerald: "border border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981]",
+  gold: "border border-[#F59E0B]/30 bg-[#F59E0B]/10 text-[#F59E0B]",
+  teal: "border border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[#14B8A6]",
+  whatsapp: "border border-[#16A34A]/30 bg-[#16A34A]/10 text-[#16A34A]",
+  sms: "border border-[#0284C7]/30 bg-[#0284C7]/10 text-[#0284C7]",
+  danger: "border border-[#EF4444]/30 bg-[#EF4444]/10 text-[#EF4444]",
 };
 
 const SIZE_CLASS = {
-  sm: "size-8 rounded-lg",
-  md: "size-9 rounded-lg",
-  lg: "size-10 rounded-lg",
+  sm: "size-8 rounded-md",
+  md: "size-9 rounded-md",
+  lg: "size-10 rounded-md",
 } as const;
 
 const ICON_SIZE_CLASS = {

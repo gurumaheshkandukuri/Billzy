@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Loader2, Receipt } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -82,20 +82,18 @@ export function RegisterForm() {
   }
 
   return (
-    <Card className="border-[#E4E4E0] bg-white">
+    <Card className="rounded-lg border border-white/12 bg-[#0C251E]">
       <CardHeader className="space-y-2">
         <div className="flex items-center gap-2.5">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-[#0F4C3A] text-white">
-            <Receipt className="size-4" />
-          </div>
-          <span className="text-sm font-bold tracking-tight text-[#111827]">
+          <span className="size-2.5 bg-[#10B981]" aria-hidden="true" />
+          <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#F4F4F5] uppercase">
             {tCommon("appName")}
           </span>
         </div>
-        <CardTitle className="text-xl font-bold text-[#111827]">
+        <CardTitle className="text-xl font-bold tracking-tight text-[#F4F4F5]">
           {tAuth("registerTitle")}
         </CardTitle>
-        <CardDescription className="text-[#52525B]">
+        <CardDescription className="text-[#9CA3AF]">
           {tAuth("registerSubtitle")}
         </CardDescription>
       </CardHeader>
@@ -104,7 +102,7 @@ export function RegisterForm() {
           {formError ? (
             <div
               role="alert"
-              className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+              className="rounded-md border border-[#EF4444]/40 bg-[#EF4444]/10 px-3.5 py-2.5 text-sm font-medium text-[#EF4444]"
             >
               {formError}
             </div>
@@ -113,7 +111,7 @@ export function RegisterForm() {
           {infoMessage ? (
             <div
               role="status"
-              className="rounded-md border border-border bg-muted px-3 py-2 text-sm text-foreground"
+              className="rounded-md border border-[#10B981]/40 bg-[#10B981]/10 px-3.5 py-2.5 text-sm font-medium text-[#10B981]"
             >
               {infoMessage}
             </div>
@@ -180,7 +178,7 @@ export function RegisterForm() {
 
           <Button
             type="submit"
-            className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white transition-colors hover:bg-[#0B3B2D]"
+            className="min-h-11 w-full bg-[#10B981] font-mono text-xs font-bold uppercase tracking-wider text-[#042F2E] hover:bg-[#34D399]"
             size="lg"
             disabled={isPending}
           >
