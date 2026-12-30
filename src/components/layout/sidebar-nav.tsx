@@ -78,10 +78,10 @@ export function SidebarNav() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <aside className="hidden md:flex md:w-64 md:shrink-0 md:flex-col border-r border-white/12 bg-[#061511]">
-      <div className="flex h-16 items-center gap-2.5 border-b border-white/12 px-5">
-        <span className="size-2.5 shrink-0 bg-[#10B981]" aria-hidden="true" />
-        <span className="font-mono text-sm font-bold tracking-[0.18em] text-[#F4F4F5] uppercase">
+    <aside className="hidden md:flex md:w-64 md:shrink-0 md:flex-col border-r border-[#E2E8F0] bg-white">
+      <div className="flex h-16 items-center gap-2.5 border-b border-[#E2E8F0] px-5">
+        <span className="size-2.5 shrink-0 rounded-sm bg-[#0F4C3A]" aria-hidden="true" />
+        <span className="font-mono text-sm font-bold tracking-[0.18em] text-[#111827] uppercase">
           Billzy
         </span>
       </div>
@@ -96,8 +96,8 @@ export function SidebarNav() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "mb-3 flex min-h-10 items-center gap-2.5 rounded-md bg-[#10B981] px-3 py-2 font-mono text-xs font-bold uppercase tracking-wider text-[#042F2E] transition-colors hover:bg-[#34D399]",
-                  active ? "ring-1 ring-[#10B981]/50 ring-offset-2 ring-offset-[#061511]" : ""
+                  "mb-3 flex min-h-11 items-center gap-2.5 rounded-xl bg-[#0F4C3A] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0B3A2C]",
+                  active ? "ring-2 ring-[#0F4C3A]/25 ring-offset-2" : ""
                 )}
               >
                 <PlusCircle className="size-4 shrink-0" />
@@ -111,22 +111,22 @@ export function SidebarNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "relative flex min-h-10 items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                "relative flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
                 active
-                  ? "font-semibold text-[#F59E0B]"
-                  : "text-[#9CA3AF] hover:bg-white/5 hover:text-[#F4F4F5]"
+                  ? "font-semibold text-[#0F4C3A]"
+                  : "text-slate-600 hover:bg-slate-50 hover:text-[#111827]"
               )}
             >
               {active ? (
                 <motion.span
                   layoutId="sidebar-active-pill"
                   transition={prefersReduced ? { duration: 0 } : SNAPPY_SPRING}
-                  className="absolute inset-0 rounded-md border border-[#F59E0B]/30 bg-[#F59E0B]/10"
+                  className="absolute inset-0 rounded-xl bg-[#ECFDF5]"
                 />
               ) : null}
               <GlassIcon
                 name={item.glassIcon}
-                tone={active ? "gold" : "neutral"}
+                tone={active ? "emerald" : "neutral"}
                 weight={active ? "fill" : "regular"}
                 size="sm"
                 className="relative z-10 border-0 bg-transparent"
@@ -137,26 +137,26 @@ export function SidebarNav() {
         })}
       </nav>
 
-      <div className="border-t border-white/12 p-3">
+      <div className="border-t border-[#E2E8F0] p-3">
         <Link
           href="/settings"
           className={cn(
-            "relative flex min-h-10 items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+            "relative flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
             isSettingsActive
-              ? "font-semibold text-[#F59E0B]"
-              : "text-[#9CA3AF] hover:bg-white/5 hover:text-[#F4F4F5]"
+              ? "font-semibold text-[#0F4C3A]"
+              : "text-slate-600 hover:bg-slate-50 hover:text-[#111827]"
           )}
         >
           {isSettingsActive ? (
             <motion.span
               layoutId="sidebar-active-pill"
               transition={prefersReduced ? { duration: 0 } : SNAPPY_SPRING}
-              className="absolute inset-0 rounded-md border border-[#F59E0B]/30 bg-[#F59E0B]/10"
+              className="absolute inset-0 rounded-xl bg-[#ECFDF5]"
             />
           ) : null}
           <GlassIcon
             name="gear"
-            tone={isSettingsActive ? "gold" : "neutral"}
+            tone={isSettingsActive ? "emerald" : "neutral"}
             weight={isSettingsActive ? "fill" : "regular"}
             size="sm"
             className="relative z-10 border-0 bg-transparent"

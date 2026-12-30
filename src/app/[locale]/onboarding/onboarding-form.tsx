@@ -76,12 +76,12 @@ export function OnboardingForm() {
   }
 
   return (
-    <Card className="rounded-lg border border-white/12 bg-[#0C251E]">
+    <Card className="rounded-2xl border border-[#E2E8F0] bg-white">
       <CardHeader className="space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span className="size-2.5 bg-[#10B981]" aria-hidden="true" />
-            <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#F4F4F5] uppercase">
+            <span className="size-2.5 rounded-sm bg-[#0F4C3A]" aria-hidden="true" />
+            <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#111827] uppercase">
               {tCommon("appName")}
             </span>
           </div>
@@ -96,10 +96,10 @@ export function OnboardingForm() {
             {tCommon("signOut")}
           </Button>
         </div>
-        <CardTitle className="text-xl font-bold tracking-tight text-[#F4F4F5]">
+        <CardTitle className="text-xl font-bold tracking-tight text-[#111827]">
           {tOnboarding("setupTitle")}
         </CardTitle>
-        <CardDescription className="text-[#9CA3AF]">
+        <CardDescription className="text-slate-600">
           {tOnboarding("setupSubtitle")}
         </CardDescription>
       </CardHeader>
@@ -108,7 +108,7 @@ export function OnboardingForm() {
           {formError ? (
             <div
               role="alert"
-              className="rounded-md border border-[#EF4444]/40 bg-[#EF4444]/10 px-3.5 py-2.5 text-sm font-medium text-[#EF4444]"
+              className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-[#DC2626]"
             >
               {formError}
             </div>
@@ -180,7 +180,7 @@ export function OnboardingForm() {
 
           <Button
             type="submit"
-            className="min-h-11 w-full bg-[#10B981] font-mono text-xs font-bold uppercase tracking-wider text-[#042F2E] hover:bg-[#34D399]"
+            className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3A2C]"
             size="lg"
             disabled={isPending}
           >

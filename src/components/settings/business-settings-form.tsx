@@ -81,23 +81,23 @@ export function BusinessSettingsForm({
   return (
     <PageTransition className="space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-[#F4F4F5]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
           Settings
         </h1>
-        <p className="text-sm text-[#9CA3AF]">
+        <p className="text-sm text-slate-600">
           Manage your business profile and receipt contact details.
         </p>
       </div>
 
-      <Card className="max-w-2xl rounded-lg border border-white/12 bg-[#0C251E]">
+      <Card className="max-w-2xl rounded-2xl border border-[#E2E8F0] bg-white">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-md border border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981]">
+            <div className="flex size-10 items-center justify-center rounded-xl border border-emerald-200 bg-[#ECFDF5] text-[#0F4C3A]">
               <Building2 className="size-4" />
             </div>
             <div>
-              <CardTitle className="font-bold text-[#F4F4F5]">Business Profile</CardTitle>
-              <CardDescription className="text-[#9CA3AF]">
+              <CardTitle className="font-bold text-[#111827]">Business Profile</CardTitle>
+              <CardDescription className="text-slate-600">
                 These details appear automatically on your shared WhatsApp and SMS bill receipts.
               </CardDescription>
             </div>
@@ -167,7 +167,7 @@ export function BusinessSettingsForm({
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="min-h-11 w-full bg-[#10B981] font-mono text-xs font-bold uppercase tracking-wider text-[#042F2E] hover:bg-[#34D399] sm:min-h-9 sm:w-auto"
+              className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3A2C] sm:min-h-9 sm:w-auto"
             >
               {isSubmitting ? (
                 <>

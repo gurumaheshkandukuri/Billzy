@@ -263,12 +263,12 @@ export function BillDetailDialog({
 }: BillDetailDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-lg border border-white/15 bg-[#0C251E] text-[#F4F4F5] sm:max-w-xl">
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white text-[#111827] sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle className="font-mono text-sm font-bold uppercase tracking-wider text-[#F4F4F5]">
+          <DialogTitle className="font-bold text-[#111827]">
             {bill ? `Bill #${bill.bill_number} Details` : "Bill Details"}
           </DialogTitle>
-          <DialogDescription className="text-[#9CA3AF]">
+          <DialogDescription className="text-slate-600">
             Review itemized receipt and share via WhatsApp or SMS.
           </DialogDescription>
         </DialogHeader>

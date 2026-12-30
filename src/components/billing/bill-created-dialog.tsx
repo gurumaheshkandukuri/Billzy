@@ -80,17 +80,17 @@ export function BillCreatedDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-lg border border-white/15 bg-[#0C251E] text-[#F4F4F5] sm:max-w-md">
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white text-[#111827] sm:max-w-md">
         <DialogHeader className="space-y-2">
           <div className="flex items-center gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981]">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-[#ECFDF5] text-[#059669]">
               <CheckCircle2 className="size-5" />
             </div>
             <div>
-              <DialogTitle className="font-bold text-[#F4F4F5]">
+              <DialogTitle className="font-bold text-[#111827]">
                 {t("billCreated")}
               </DialogTitle>
-              <DialogDescription className="text-[#9CA3AF]">
+              <DialogDescription className="text-slate-600">
                 {t("billCreatedSubtitle")}
               </DialogDescription>
             </div>

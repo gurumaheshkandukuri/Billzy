@@ -54,14 +54,14 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
     <PageTransition className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-[#F4F4F5]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
             {t("title")}
           </h1>
-          <p className="text-sm text-[#9CA3AF]">{t("subtitle")}</p>
+          <p className="text-sm text-slate-600">{t("subtitle")}</p>
         </div>
         <Button
           onClick={handleOpenAdd}
-          className="min-h-11 w-full bg-[#10B981] font-mono text-xs font-bold uppercase tracking-wider text-[#042F2E] hover:bg-[#34D399] sm:min-h-9 sm:w-auto"
+          className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3A2C] sm:min-h-9 sm:w-auto"
         >
           <Plus className="mr-2 size-4" />
           {t("addProduct")}
@@ -101,15 +101,15 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
         <EmptyState icon={Search} title={t("noSearchResults")} />
       ) : (
         <>
-          <div className="hidden overflow-hidden rounded-lg border border-white/12 bg-[#0C251E] md:block">
+          <div className="hidden overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white md:block">
             <Table>
               <TableHeader>
-                <TableRow className="border-white/12 bg-[#061511] hover:bg-[#061511]">
-                  <TableHead className="font-mono text-[11px] uppercase text-[#9CA3AF]">{t("productName")}</TableHead>
-                  <TableHead className="text-right font-mono text-[11px] uppercase text-[#9CA3AF]">
+                <TableRow className="border-[#E2E8F0] bg-slate-50/80 hover:bg-slate-50/80">
+                  <TableHead className="font-mono text-[11px] uppercase text-slate-500">{t("productName")}</TableHead>
+                  <TableHead className="text-right font-mono text-[11px] uppercase text-slate-500">
                     {t("unitPrice")}
                   </TableHead>
-                  <TableHead className="w-[140px] text-right font-mono text-[11px] uppercase text-[#9CA3AF]">
+                  <TableHead className="w-[140px] text-right font-mono text-[11px] uppercase text-slate-500">
                     {t("actions")}
                   </TableHead>
                 </TableRow>
@@ -118,12 +118,12 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
                 {filteredProducts.map((product) => (
                   <TableRow
                     key={product.id}
-                    className="border-white/10 hover:bg-white/[0.03]"
+                    className="border-[#E2E8F0] hover:bg-slate-50"
                   >
-                    <TableCell className="font-semibold text-[#F4F4F5]">
+                    <TableCell className="font-semibold text-[#111827]">
                       {product.name}
                     </TableCell>
-                    <TableCell className="text-right font-mono font-bold text-[#10B981] tabular-nums">
+                    <TableCell className="text-right font-mono font-bold text-[#059669] tabular-nums">
                       {formatCurrency(product.price)}
                     </TableCell>
                     <TableCell className="text-right">
@@ -152,17 +152,17 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
             </Table>
           </div>
 
-          <div className="space-y-2.5 md:hidden">
+          <div className="space-y-3 md:hidden">
             {filteredProducts.map((product) => (
               <div
                 key={product.id}
-                className="flex items-center justify-between gap-3 rounded-lg border border-white/12 bg-[#0C251E] p-4"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-4"
               >
                 <div className="min-w-0 space-y-1">
-                  <p className="truncate font-semibold text-[#F4F4F5]">
+                  <p className="truncate font-semibold text-[#111827]">
                     {product.name}
                   </p>
-                  <p className="font-mono text-sm font-bold text-[#10B981] tabular-nums">
+                  <p className="font-mono text-sm font-bold text-[#059669] tabular-nums">
                     {formatCurrency(product.price)}
                   </p>
                 </div>

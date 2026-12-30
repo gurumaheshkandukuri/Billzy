@@ -28,23 +28,23 @@ export function TopHeader({ businessName }: TopHeaderProps) {
   }
 
   return (
-    <header className="sticky-bar sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-white/12 px-4 md:px-6">
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#E2E8F0] bg-white/90 px-4 backdrop-blur-sm md:px-6">
       <div className="flex min-w-0 items-center gap-2.5">
-        <span className="size-2.5 shrink-0 bg-[#10B981] md:hidden" aria-hidden="true" />
+        <span className="size-2.5 shrink-0 rounded-sm bg-[#0F4C3A] md:hidden" aria-hidden="true" />
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-[#F4F4F5] md:text-base">
+          <p className="truncate text-sm font-bold text-[#111827] md:text-base">
             {businessName}
           </p>
         </div>
       </div>
 
       <div className="flex items-center gap-2">
-        <LanguageSwitcher className="hidden sm:inline-flex" />
+        <LanguageSwitcher tone="light" className="hidden sm:inline-flex" />
 
         <Link
           href="/settings"
           aria-label="Settings"
-          className="inline-flex size-11 items-center justify-center rounded-md border border-white/12 bg-transparent text-[#9CA3AF] transition-colors hover:border-white/25 hover:bg-white/5 hover:text-[#F4F4F5] md:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-slate-600 transition-colors hover:border-[#CBD5E1] hover:bg-slate-50 hover:text-[#111827] md:hidden"
         >
           <Settings className="size-4" />
         </Link>
@@ -54,9 +54,9 @@ export function TopHeader({ businessName }: TopHeaderProps) {
           onClick={handleSignOut}
           disabled={isSigningOut}
           aria-label={isSigningOut ? "Signing out..." : "Sign Out"}
-          className="inline-flex h-11 items-center gap-2 rounded-md border border-white/12 bg-transparent px-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#F4F4F5] transition-colors hover:border-white/25 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-50 sm:h-9"
+          className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#CBD5E1] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 sm:h-9"
         >
-          <LogOut className="size-3.5 shrink-0 text-[#9CA3AF]" />
+          <LogOut className="size-3.5 shrink-0 text-slate-500" />
           <span className="hidden sm:inline">
             {isSigningOut ? "Signing out..." : "Sign Out"}
           </span>

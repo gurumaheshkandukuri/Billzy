@@ -32,6 +32,11 @@ function isNextRedirectError(err: unknown): boolean {
 }
 
 async function getRequestOrigin(): Promise<string | null> {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (siteUrl && (siteUrl.startsWith("http://") || siteUrl.startsWith("https://"))) {
+    return siteUrl.replace(/\/+$/, "");
+  }
+
   const headerStore = await headers();
   const origin = headerStore.get("origin")?.trim();
   if (origin && (origin.startsWith("http://") || origin.startsWith("https://"))) {
@@ -43,11 +48,7 @@ async function getRequestOrigin(): Promise<string | null> {
     headerStore.get("host")?.trim();
   if (!host) return null;
 
-  const proto =
-    headerStore.get("x-forwarded-proto")?.split(",")[0]?.trim() ||
-    (host.startsWith("localhost") || host.startsWith("127.") || host.startsWith("192.168.")
-      ? "http"
-      : "https");
+  const proto = headerStore.get("x-forwarded-proto")?.split(",")[0]?.trim() || "https";
 
   return `${proto}://${host}`;
 }
