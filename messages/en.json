@@ -207,7 +207,26 @@
     "invalidCredentials": "Invalid email or password. Please try again.",
     "passwordMismatch": "Passwords do not match.",
     "registrationFailed": "Unable to create account. Please try again.",
-    "checkEmailConfirmation": "Account created. Please check your email to confirm your address before signing in."
+    "checkEmailConfirmation": "Account created. Please check your email to confirm your address before signing in.",
+    "portal": {
+      "showcaseLoginTitle": "Ready for the counter.",
+      "showcaseLoginSubtitle": "Sign in to create fast itemized bills and send WhatsApp or SMS receipts in one tap.",
+      "showcaseRegisterTitle": "Your shop's new receipt book.",
+      "showcaseRegisterSubtitle": "Pick your shop type or enter your store name to preview your first receipt live.",
+      "livePreview": "Live Preview",
+      "shopName": "Business Name",
+      "shopNamePlaceholder": "e.g. Sri Lakshmi Stores",
+      "shopType": "Shop Type",
+      "kirana": "Kirana",
+      "medical": "Medical",
+      "general": "General",
+      "sampleItem1": "Rice 5kg",
+      "sampleItem2": "Oil 1L",
+      "firstReceipt": "First Receipt",
+      "total": "Total",
+      "tabLogin": "Sign In",
+      "tabRegister": "Register"
+    }
   },
   "onboarding": {
     "setupTitle": "Set Up Your Business Profile",

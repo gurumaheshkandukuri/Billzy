@@ -207,7 +207,26 @@
     "invalidCredentials": "अमान्य ईमेल या पासवर्ड। कृपया पुनः प्रयास करें।",
     "passwordMismatch": "पासवर्ड मेल नहीं खा रहे हैं।",
     "registrationFailed": "अकाउंट नहीं बन सका। कृपया पुनः प्रयास करें।",
-    "checkEmailConfirmation": "अकाउंट बन गया है। साइन इन करने से पहले कृपया अपना ईमेल कन्फर्म करें।"
+    "checkEmailConfirmation": "अकाउंट बन गया है। साइन इन करने से पहले कृपया अपना ईमेल कन्फर्म करें।",
+    "portal": {
+      "showcaseLoginTitle": "काउंटर के लिए तैयार।",
+      "showcaseLoginSubtitle": "तेज़ बिल बनाने और WhatsApp या SMS रसीद भेजने के लिए साइन इन करें।",
+      "showcaseRegisterTitle": "आपकी दुकान की नई रसीद बुक।",
+      "showcaseRegisterSubtitle": "अपनी दुकान का प्रकार चुनें या नाम लिखकर अपनी पहली रसीद लाइव देखें।",
+      "livePreview": "लाइव प्रीव्यू",
+      "shopName": "व्यवसाय का नाम",
+      "shopNamePlaceholder": "उदा. श्री लक्ष्मी स्टोर्स",
+      "shopType": "दुकान का प्रकार",
+      "kirana": "किराना",
+      "medical": "मेडिकल",
+      "general": "जनरल",
+      "sampleItem1": "चावल 5 किग्रा",
+      "sampleItem2": "तेल 1 ली",
+      "firstReceipt": "पहली रसीद",
+      "total": "कुल",
+      "tabLogin": "साइन इन",
+      "tabRegister": "रजिस्टर"
+    }
   },
   "onboarding": {
     "setupTitle": "अपना बिज़नेस प्रोफ़ाइल सेट अप करें",

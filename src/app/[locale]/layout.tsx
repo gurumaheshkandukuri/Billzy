@@ -3,6 +3,7 @@ import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
+import { PortalTransitionProvider } from "@/components/shared/portal-transition";
 import { Toaster } from "@/components/ui/sonner";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -52,7 +53,7 @@ export default async function LocaleLayout({
     >
       <body className="min-h-full flex flex-col bg-[#071A15] text-[#F4F4F5] selection:bg-[#F59E0B]/30 selection:text-[#F4F4F5]">
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <PortalTransitionProvider>{children}</PortalTransitionProvider>
         </NextIntlClientProvider>
         <Toaster />
       </body>

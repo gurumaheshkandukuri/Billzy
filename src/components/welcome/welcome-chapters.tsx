@@ -21,6 +21,7 @@ import {
 import { useTranslations } from "next-intl";
 import { BillzyLogo } from "@/components/shared/billzy-logo";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
+import { usePortalTransition } from "@/components/shared/portal-transition";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -119,6 +120,7 @@ export function WelcomeChapters() {
   const tCommon = useTranslations("common");
   const tWelcome = useTranslations("welcome");
   const t = useTranslations("welcome.chapters");
+  const { navigateWithWipe } = usePortalTransition();
 
   const rootRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLElement>(null);
@@ -643,6 +645,7 @@ export function WelcomeChapters() {
             <LanguageSwitcher className="hidden sm:inline-flex" />
             <Link
               href="/login"
+              onClick={(e) => navigateWithWipe("/login", e, "#F4F6F8")}
               style={{
                 borderColor: "var(--ch-border)",
                 borderRadius: "var(--ch-radius)",
@@ -653,6 +656,7 @@ export function WelcomeChapters() {
             </Link>
             <Link
               href="/register"
+              onClick={(e) => navigateWithWipe("/register", e, "#F4F6F8")}
               style={{
                 backgroundColor: "var(--ch-accent)",
                 color: "var(--ch-accent-ink)",
@@ -837,6 +841,7 @@ export function WelcomeChapters() {
         <div data-reveal className="flex flex-wrap items-center gap-2.5 pt-1">
           <Link
             href="/register"
+            onClick={(e) => navigateWithWipe("/register", e, "#F4F6F8")}
             className="inline-flex min-h-11 items-center rounded-md bg-[#10B981] px-5 font-mono text-xs font-bold uppercase tracking-wider text-[#042F2E] transition-colors hover:bg-[#34D399]"
           >
             {tWelcome("getStarted")}
@@ -844,6 +849,7 @@ export function WelcomeChapters() {
           </Link>
           <Link
             href="/login"
+            onClick={(e) => navigateWithWipe("/login", e, "#F4F6F8")}
             className="inline-flex min-h-11 items-center rounded-md border border-white/20 px-5 font-mono text-xs font-semibold uppercase tracking-wider text-[#F4F4F5] transition-colors hover:border-white/40 hover:bg-white/5"
           >
             {tWelcome("signIn")}
@@ -1568,6 +1574,7 @@ export function WelcomeChapters() {
       <div data-reveal className="flex flex-col gap-3 pt-1 sm:flex-row">
         <Link
           href="/register"
+          onClick={(e) => navigateWithWipe("/register", e, "#F4F6F8")}
           className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#10B981] px-7 font-mono text-xs font-bold uppercase tracking-wider text-[#042F2E] transition-colors hover:bg-[#34D399]"
         >
           {t("ch6.primaryCta")}
@@ -1575,6 +1582,7 @@ export function WelcomeChapters() {
         </Link>
         <Link
           href="/login"
+          onClick={(e) => navigateWithWipe("/login", e, "#F4F6F8")}
           className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 px-7 font-mono text-xs font-semibold uppercase tracking-wider text-[#F4F4F5] transition-colors hover:border-white/40 hover:bg-white/5"
         >
           {tWelcome("signIn")}

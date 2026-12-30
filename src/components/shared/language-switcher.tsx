@@ -17,9 +17,13 @@ const LOCALE_OPTIONS: ReadonlyArray<{ code: Locale; label: string }> = [
 
 interface LanguageSwitcherProps {
   className?: string;
+  tone?: "dark" | "light";
 }
 
-export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
+export function LanguageSwitcher({
+  className,
+  tone = "dark",
+}: LanguageSwitcherProps) {
   const locale = useLocale() as Locale;
   const router = useRouter();
   const pathname = usePathname();
@@ -42,17 +46,25 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
     });
   }
 
+  const isLight = tone === "light";
+
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-md border border-white/15 bg-white/5 p-0.5",
+        "inline-flex items-center gap-0.5 rounded-full border p-1",
+        isLight
+          ? "border-zinc-200 bg-white shadow-xs"
+          : "rounded-md border-white/15 bg-white/5 p-0.5",
         className
       )}
       role="group"
       aria-label={t("selectLanguage")}
     >
       <span
-        className="flex items-center px-1.5 text-zinc-400"
+        className={cn(
+          "flex items-center px-1.5",
+          isLight ? "text-zinc-500" : "text-zinc-400"
+        )}
         aria-hidden="true"
       >
         <Languages className="size-3.5" />
@@ -67,14 +79,17 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
             aria-pressed={isActive}
             style={
               isActive
-                ? { color: "var(--ch-accent-ink, #042F2E)" }
+                ? { color: isLight ? "#FFFFFF" : "var(--ch-accent-ink, #042F2E)" }
                 : undefined
             }
             className={cn(
-              "relative min-h-9 px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ch-accent,#10B981)] sm:min-h-[30px]",
+              "relative min-h-9 px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 sm:min-h-[30px]",
+              isLight ? "rounded-full" : "rounded",
               isActive
                 ? "font-semibold"
-                : "font-medium text-zinc-300 hover:text-white"
+                : isLight
+                  ? "font-medium text-zinc-600 hover:text-zinc-900"
+                  : "font-medium text-zinc-300 hover:text-white"
             )}
           >
             {isActive ? (
@@ -82,8 +97,10 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
                 layoutId={`lang-pill-${instanceId}`}
                 transition={prefersReduced ? { duration: 0 } : SNAPPY_SPRING}
                 style={{
-                  backgroundColor: "var(--ch-accent, #10B981)",
-                  borderRadius: "var(--ch-radius, 4px)",
+                  backgroundColor: isLight
+                    ? "#059669"
+                    : "var(--ch-accent, #10B981)",
+                  borderRadius: isLight ? "9999px" : "var(--ch-radius, 4px)",
                 }}
                 className="absolute inset-0 transition-colors duration-300"
               />
