@@ -41,6 +41,7 @@ export function formatBillDate(
 
   const intlLocale = LOCALE_MAP[locale] ?? 'en-IN';
   return new Intl.DateTimeFormat(intlLocale, {
+    timeZone: 'Asia/Kolkata',
     day: '2-digit',
     month: 'short',
     year: 'numeric',

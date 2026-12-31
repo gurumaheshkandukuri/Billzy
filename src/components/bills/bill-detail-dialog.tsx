@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { MessageSquare, Send, Share2 } from "lucide-react";
+import { useLocale } from "next-intl";
 import { LoadingState } from "@/components/shared/loading-state";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,7 +22,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { getBillDetailsAction } from "@/lib/actions/bills";
-import { formatBillDate, formatCurrency } from "@/lib/formatters";
+import {
+  formatBillDate,
+  formatCurrency,
+  type SupportedLocale,
+} from "@/lib/formatters";
 import {
   buildBillReceiptText,
   buildSmsShareUrl,
@@ -47,6 +52,7 @@ function BillDetailContent({
   bill: Bill;
   business: Business | null;
 }) {
+  const locale = useLocale() as SupportedLocale;
   const [items, setItems] = useState<BillItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -110,6 +116,7 @@ function BillDetailContent({
     })),
     totalAmount: bill.total_amount,
     currencySymbol,
+    locale,
   });
 
   const whatsAppUrl = buildWhatsAppShareUrl(
@@ -154,7 +161,7 @@ function BillDetailContent({
               #{bill.bill_number}
             </span>
             <p className="mt-1 text-xs text-[#52525B]">
-              {formatBillDate(bill.created_at)}
+              {formatBillDate(bill.created_at, locale)}
             </p>
           </div>
         </div>

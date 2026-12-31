@@ -43,7 +43,10 @@ export async function getBillsHistoryAction(): Promise<BillsHistoryResult> {
 
   return {
     business: (businessRes.data as Business | null) ?? null,
-    bills: ((billsRes.data as Bill[] | null) ?? []),
+    bills: (billsRes.data ?? []).map((bill) => ({
+      ...bill,
+      total_amount: Number(bill.total_amount),
+    })) as Bill[],
   };
 }
 
@@ -100,7 +103,15 @@ export async function getBillDetailsAction(
 
   return {
     success: true,
-    bill: bill as Bill,
-    items: (items ?? []) as BillItem[],
+    bill: {
+      ...bill,
+      total_amount: Number(bill.total_amount),
+    } as Bill,
+    items: (items ?? []).map((item) => ({
+      ...item,
+      quantity: Number(item.quantity),
+      unit_price: Number(item.unit_price),
+      line_total: Number(item.line_total),
+    })) as BillItem[],
   };
 }

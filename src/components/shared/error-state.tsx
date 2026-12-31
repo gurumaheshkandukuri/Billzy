@@ -23,11 +23,11 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-xl border border-[#DC2626]/30 bg-white p-8 text-center",
+        "soft-card flex flex-col items-center justify-center gap-3 rounded-[24px] p-8 text-center ring-1 ring-red-500/20",
         className
       )}
     >
-      <div className="flex size-10 items-center justify-center rounded-lg bg-red-50 text-[#DC2626]">
+      <div className="flex size-11 items-center justify-center rounded-full bg-red-50 text-[#DC2626] ring-1 ring-red-500/15">
         <AlertCircle className="size-5" />
       </div>
       <div className="space-y-1">
@@ -37,7 +37,12 @@ export function ErrorState({
         ) : null}
       </div>
       {onRetry ? (
-        <Button variant="outline" size="sm" onClick={onRetry}>
+        <Button
+          variant="outline"
+          size="sm"
+          className="min-h-10 rounded-full px-5 active:scale-[0.97]"
+          onClick={onRetry}
+        >
           {retryLabel}
         </Button>
       ) : null}

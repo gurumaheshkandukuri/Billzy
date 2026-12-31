@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Receipt } from "lucide-react";
+import { useLocale } from "next-intl";
 import { EmptyState } from "@/components/shared/empty-state";
 import { LoadingState } from "@/components/shared/loading-state";
 import { Button } from "@/components/ui/button";
@@ -22,7 +23,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { getCustomerBillsAction } from "@/lib/actions/customers";
-import { formatBillDate, formatCurrency } from "@/lib/formatters";
+import {
+  formatBillDate,
+  formatCurrency,
+  type SupportedLocale,
+} from "@/lib/formatters";
 import type { Bill, Customer } from "@/types/database";
 
 interface CustomerHistoryDialogProps {
@@ -32,6 +37,7 @@ interface CustomerHistoryDialogProps {
 }
 
 function CustomerHistoryContent({ customerId }: { customerId: string }) {
+  const locale = useLocale() as SupportedLocale;
   const [bills, setBills] = useState<Bill[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -108,7 +114,7 @@ function CustomerHistoryContent({ customerId }: { customerId: string }) {
                 </span>
               </TableCell>
               <TableCell className="text-slate-600">
-                {formatBillDate(bill.created_at)}
+                {formatBillDate(bill.created_at, locale)}
               </TableCell>
               <TableCell className="text-right font-mono font-bold text-[#059669] tabular-nums">
                 {formatCurrency(bill.total_amount)}

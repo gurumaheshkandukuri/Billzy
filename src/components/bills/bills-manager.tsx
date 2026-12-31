@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Eye, Plus, Receipt, Search } from "lucide-react";
+import { useLocale } from "next-intl";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageTransition } from "@/components/shared/motion";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -15,7 +16,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Link } from "@/i18n/navigation";
-import { formatBillDate, formatCurrency } from "@/lib/formatters";
+import {
+  formatBillDate,
+  formatCurrency,
+  type SupportedLocale,
+} from "@/lib/formatters";
 import { cn } from "@/lib/utils";
 import type { Bill, Business } from "@/types/database";
 import { BillDetailDialog } from "./bill-detail-dialog";
@@ -34,36 +39,42 @@ interface BillsManagerProps {
   business: Business | null;
 }
 
+const istDateFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Kolkata",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+function toIstDayKey(date: Date): string {
+  return istDateFormatter.format(date);
+}
+
 function matchesDateFilter(isoDate: string, filter: DateFilter): boolean {
   if (filter === "all") return true;
 
   const billDate = new Date(isoDate);
   if (Number.isNaN(billDate.getTime())) return false;
 
+  const billDay = toIstDayKey(billDate);
   const now = new Date();
+  const todayDay = toIstDayKey(now);
 
   if (filter === "today") {
-    return (
-      billDate.getFullYear() === now.getFullYear() &&
-      billDate.getMonth() === now.getMonth() &&
-      billDate.getDate() === now.getDate()
-    );
+    return billDay === todayDay;
   }
 
   if (filter === "7d") {
-    const sevenDaysAgo = new Date(now);
-    sevenDaysAgo.setDate(now.getDate() - 7);
-    sevenDaysAgo.setHours(0, 0, 0, 0);
-    return billDate >= sevenDaysAgo;
+    const startDate = new Date(now.getTime() - 6 * 24 * 60 * 60 * 1000);
+    const startDay = toIstDayKey(startDate);
+    return billDay >= startDay && billDay <= todayDay;
   }
 
-  return (
-    billDate.getFullYear() === now.getFullYear() &&
-    billDate.getMonth() === now.getMonth()
-  );
+  return billDay.slice(0, 7) === todayDay.slice(0, 7);
 }
 
 export function BillsManager({ initialBills, business }: BillsManagerProps) {
+  const locale = useLocale() as SupportedLocale;
   const [searchQuery, setSearchQuery] = useState("");
   const [dateFilter, setDateFilter] = useState<DateFilter>("all");
   const [selectedBill, setSelectedBill] = useState<Bill | null>(null);
@@ -223,7 +234,7 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
                       </div>
                     </TableCell>
                     <TableCell className="text-slate-600">
-                      {formatBillDate(bill.created_at)}
+                      {formatBillDate(bill.created_at, locale)}
                     </TableCell>
                     <TableCell className="text-right font-mono font-bold text-[#059669] tabular-nums">
                       {formatCurrency(bill.total_amount, currencySymbol)}
@@ -266,7 +277,7 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
                       {formatCurrency(bill.total_amount, currencySymbol)}
                     </p>
                     <p className="text-[11px] text-slate-500">
-                      {formatBillDate(bill.created_at)}
+                      {formatBillDate(bill.created_at, locale)}
                     </p>
                   </div>
                 </div>

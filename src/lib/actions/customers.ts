@@ -82,6 +82,8 @@ export async function createCustomerAction(
   }
 
   revalidatePath("/[locale]/customers", "page");
+  revalidatePath("/[locale]/dashboard", "page");
+  revalidatePath("/[locale]/billing/new", "page");
   return { success: true, customer: data as Customer };
 }
 
@@ -136,6 +138,8 @@ export async function updateCustomerAction(
   }
 
   revalidatePath("/[locale]/customers", "page");
+  revalidatePath("/[locale]/dashboard", "page");
+  revalidatePath("/[locale]/billing/new", "page");
   return { success: true, customer: data as Customer };
 }
 
@@ -180,5 +184,11 @@ export async function getCustomerBillsAction(
     };
   }
 
-  return { success: true, bills: (data ?? []) as Bill[] };
+  return {
+    success: true,
+    bills: (data ?? []).map((bill) => ({
+      ...bill,
+      total_amount: Number(bill.total_amount),
+    })) as Bill[],
+  };
 }

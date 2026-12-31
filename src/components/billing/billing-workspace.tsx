@@ -629,11 +629,12 @@ export function BillingWorkspace({
                                       onClick={() =>
                                         handleQuantityChange(
                                           item.key,
-                                          Math.max(1, item.quantity - 1)
+                                          Number((item.quantity - 1).toFixed(2))
                                         )
                                       }
+                                      disabled={item.quantity <= 1}
                                       aria-label={`Decrease ${item.product_name_snapshot}`}
-                                      className="inline-flex size-8 items-center justify-center rounded-full bg-white text-[#111827] shadow-xs ring-1 ring-slate-900/10 transition-all hover:bg-slate-50 active:scale-[0.92]"
+                                      className="inline-flex size-8 items-center justify-center rounded-full bg-white text-[#111827] shadow-xs ring-1 ring-slate-900/10 transition-all hover:bg-slate-50 active:scale-[0.92] disabled:cursor-not-allowed disabled:opacity-40"
                                     >
                                       <Minus className="size-3.5" />
                                     </button>
@@ -753,10 +754,12 @@ export function BillingWorkspace({
                                     onClick={() =>
                                       handleQuantityChange(
                                         item.key,
-                                        Math.max(1, item.quantity - 1)
+                                        Number((item.quantity - 1).toFixed(2))
                                       )
                                     }
-                                    className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#111827] shadow-xs ring-1 ring-slate-900/10 active:scale-[0.92]"
+                                    disabled={item.quantity <= 1}
+                                    aria-label={`Decrease ${item.product_name_snapshot}`}
+                                    className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#111827] shadow-xs ring-1 ring-slate-900/10 active:scale-[0.92] disabled:cursor-not-allowed disabled:opacity-40"
                                   >
                                     <Minus className="size-3.5" />
                                   </button>
@@ -779,9 +782,10 @@ export function BillingWorkspace({
                                     onClick={() =>
                                       handleQuantityChange(
                                         item.key,
-                                        item.quantity + 1
+                                        Number((item.quantity + 1).toFixed(2))
                                       )
                                     }
+                                    aria-label={`Increase ${item.product_name_snapshot}`}
                                     className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#111827] shadow-xs ring-1 ring-slate-900/10 active:scale-[0.92]"
                                   >
                                     <Plus className="size-3.5" />

@@ -15,7 +15,7 @@ export function LoadingState({
       role="status"
       aria-live="polite"
       className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-xl border border-[#E4E4E0] bg-white p-8 text-center",
+        "soft-card flex flex-col items-center justify-center gap-3 rounded-[24px] p-8 text-center",
         className
       )}
     >

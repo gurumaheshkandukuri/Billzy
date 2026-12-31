@@ -72,6 +72,8 @@ export async function createProductAction(
   }
 
   revalidatePath("/[locale]/products", "page");
+  revalidatePath("/[locale]/dashboard", "page");
+  revalidatePath("/[locale]/billing/new", "page");
   return { success: true };
 }
 
@@ -114,6 +116,8 @@ export async function updateProductAction(
   }
 
   revalidatePath("/[locale]/products", "page");
+  revalidatePath("/[locale]/dashboard", "page");
+  revalidatePath("/[locale]/billing/new", "page");
   return { success: true };
 }
 
@@ -145,5 +149,7 @@ export async function deleteProductAction(
   }
 
   revalidatePath("/[locale]/products", "page");
+  revalidatePath("/[locale]/dashboard", "page");
+  revalidatePath("/[locale]/billing/new", "page");
   return { success: true };
 }
