@@ -100,12 +100,24 @@ interface AnimatedCounterProps {
   value: number;
   currencySymbol?: string;
   className?: string;
+  splitCurrencyPrefix?: boolean;
+  prefixClassName?: string;
+}
+
+function stripCurrencyPrefix(formatted: string, symbol: string): string {
+  const trimmed = formatted.trim();
+  if (trimmed.startsWith(symbol)) {
+    return trimmed.slice(symbol.length).trimStart();
+  }
+  return trimmed;
 }
 
 export function AnimatedCounter({
   value,
   currencySymbol = "₹",
   className,
+  splitCurrencyPrefix = false,
+  prefixClassName,
 }: AnimatedCounterProps) {
   const prefersReduced = useReducedMotion();
   const spanRef = useRef<HTMLSpanElement>(null);
@@ -117,28 +129,54 @@ export function AnimatedCounter({
   });
 
   useEffect(() => {
+    const formatted = formatCurrency(value, currencySymbol);
+    const nextText = splitCurrencyPrefix
+      ? stripCurrencyPrefix(formatted, currencySymbol)
+      : formatted;
     if (prefersReduced) {
       if (spanRef.current) {
-        spanRef.current.textContent = formatCurrency(value, currencySymbol);
+        spanRef.current.textContent = nextText;
       }
       return;
     }
     motionValue.set(value);
-  }, [value, currencySymbol, motionValue, prefersReduced]);
+  }, [value, currencySymbol, motionValue, prefersReduced, splitCurrencyPrefix]);
 
   useEffect(() => {
     if (prefersReduced) return;
     const unsubscribe = springValue.on("change", (latest) => {
       if (spanRef.current) {
-        spanRef.current.textContent = formatCurrency(latest, currencySymbol);
+        const formatted = formatCurrency(latest, currencySymbol);
+        spanRef.current.textContent = splitCurrencyPrefix
+          ? stripCurrencyPrefix(formatted, currencySymbol)
+          : formatted;
       }
     });
     return () => unsubscribe();
-  }, [springValue, currencySymbol, prefersReduced]);
+  }, [springValue, currencySymbol, prefersReduced, splitCurrencyPrefix]);
+
+  const initialFormatted = formatCurrency(value, currencySymbol);
+
+  if (splitCurrencyPrefix) {
+    return (
+      <span className={cn("inline-flex items-baseline tabular-nums", className)}>
+        <span
+          className={cn("mr-0.5 font-medium text-zinc-400", prefixClassName)}
+          aria-hidden="true"
+        >
+          {currencySymbol}
+        </span>
+        <span className="sr-only">{currencySymbol}</span>
+        <span ref={spanRef}>
+          {stripCurrencyPrefix(initialFormatted, currencySymbol)}
+        </span>
+      </span>
+    );
+  }
 
   return (
     <span ref={spanRef} className={cn("tabular-nums", className)}>
-      {formatCurrency(value, currencySymbol)}
+      {initialFormatted}
     </span>
   );
 }

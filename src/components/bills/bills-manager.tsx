@@ -112,7 +112,7 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
           href="/billing/new"
           className={cn(
             buttonVariants(),
-            "min-h-11 w-full bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3A2C] sm:min-h-9 sm:w-auto"
+            "min-h-11 w-full rounded-full bg-[#0F4C3A] px-6 font-semibold text-white shadow-[0_8px_20px_-6px_rgba(15,76,58,0.45)] transition-all hover:bg-[#0B3A2C] active:scale-[0.97] sm:min-h-11 sm:w-auto"
           )}
         >
           <Plus className="mr-2 size-4" />
@@ -123,19 +123,19 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
       {/* Search & Date Filter Controls */}
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
           <Input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by customer name, mobile number, or bill #..."
-            className="pl-9"
+            className="soft-pill-input h-11 pr-4 pl-10 text-sm"
             aria-label="Search bills"
           />
         </div>
 
         <div
-          className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#E2E8F0] bg-white p-1"
+          className="soft-track inline-flex flex-wrap items-center gap-1 rounded-full p-1"
           role="group"
           aria-label="Filter bills by date"
         >
@@ -148,10 +148,10 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
                 onClick={() => setDateFilter(option.value)}
                 aria-pressed={active}
                 className={cn(
-                  "rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors",
+                  "min-h-9 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all active:scale-[0.97]",
                   active
-                    ? "bg-[#0F4C3A] text-white"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-[#111827]"
+                    ? "bg-[#0F4C3A] text-white shadow-[0_4px_12px_-4px_rgba(15,76,58,0.45)]"
+                    : "text-slate-600 hover:bg-white/60 hover:text-[#111827]"
                 )}
               >
                 {option.label}
@@ -167,7 +167,13 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
           title="No bills yet"
           description="Create your first bill to see it in your history and share it with customers."
           action={
-            <Link href="/billing/new" className={buttonVariants()}>
+            <Link
+              href="/billing/new"
+              className={cn(
+                buttonVariants(),
+                "min-h-11 rounded-full bg-emerald-50 px-6 font-semibold text-[#0F4C3A] ring-1 ring-emerald-500/15 hover:bg-emerald-100 active:scale-[0.97]"
+              )}
+            >
               <Plus className="mr-2 size-4" />
               Create First Bill
             </Link>
@@ -182,17 +188,17 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
       ) : (
         <>
           {/* Desktop Table */}
-          <div className="hidden overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white md:block">
+          <div className="soft-card hidden overflow-hidden rounded-[24px] md:block">
             <Table>
               <TableHeader>
-                <TableRow className="border-[#E2E8F0] bg-slate-50/80 hover:bg-slate-50/80">
-                  <TableHead className="font-mono text-[11px] uppercase text-slate-500">Bill No.</TableHead>
-                  <TableHead className="font-mono text-[11px] uppercase text-slate-500">Customer</TableHead>
-                  <TableHead className="font-mono text-[11px] uppercase text-slate-500">Date</TableHead>
-                  <TableHead className="text-right font-mono text-[11px] uppercase text-slate-500">
+                <TableRow className="border-slate-100 bg-slate-50/70 hover:bg-slate-50/70">
+                  <TableHead className="font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">Bill No.</TableHead>
+                  <TableHead className="font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">Customer</TableHead>
+                  <TableHead className="font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">Date</TableHead>
+                  <TableHead className="text-right font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">
                     Total
                   </TableHead>
-                  <TableHead className="text-right font-mono text-[11px] uppercase text-slate-500">
+                  <TableHead className="text-right font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">
                     Actions
                   </TableHead>
                 </TableRow>
@@ -201,10 +207,10 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
                 {filteredBills.map((bill) => (
                   <TableRow
                     key={bill.id}
-                    className="border-[#E2E8F0] hover:bg-slate-50"
+                    className="border-slate-100 hover:bg-slate-50/80"
                   >
                     <TableCell>
-                      <span className="inline-flex items-center rounded-md border border-emerald-200 bg-[#ECFDF5] px-2 py-0.5 font-mono text-xs font-bold text-[#0F4C3A] tabular-nums">
+                      <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#0F4C3A] ring-1 ring-emerald-500/15 tabular-nums">
                         #{bill.bill_number}
                       </span>
                     </TableCell>
@@ -226,6 +232,7 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
                       <Button
                         variant="outline"
                         size="sm"
+                        className="rounded-full bg-white transition-transform active:scale-[0.97]"
                         onClick={() => setSelectedBill(bill)}
                       >
                         <Eye className="mr-1.5 size-3.5 text-slate-500" />
@@ -241,10 +248,10 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
           {/* Mobile Cards */}
           <div className="space-y-3 md:hidden">
             {filteredBills.map((bill) => (
-              <div key={bill.id} className="rounded-2xl border border-[#E2E8F0] bg-white p-4">
+              <div key={bill.id} className="soft-card rounded-[24px] p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 space-y-1">
-                    <span className="inline-flex items-center rounded-md border border-emerald-200 bg-[#ECFDF5] px-1.5 py-0.5 font-mono text-xs font-bold text-[#0F4C3A] tabular-nums">
+                    <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#0F4C3A] ring-1 ring-emerald-500/15 tabular-nums">
                       #{bill.bill_number}
                     </span>
                     <p className="truncate text-sm font-semibold text-[#111827]">
@@ -268,7 +275,7 @@ export function BillsManager({ initialBills, business }: BillsManagerProps) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="w-full"
+                    className="min-h-11 w-full rounded-full bg-white transition-transform active:scale-[0.97]"
                     onClick={() => setSelectedBill(bill)}
                   >
                     <Eye className="mr-1.5 size-3.5 text-slate-500" />

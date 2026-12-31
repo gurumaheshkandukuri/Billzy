@@ -78,15 +78,15 @@ export function SidebarNav() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <aside className="hidden md:flex md:w-64 md:shrink-0 md:flex-col border-r border-[#E2E8F0] bg-white">
-      <div className="flex h-16 items-center gap-2.5 border-b border-[#E2E8F0] px-5">
-        <span className="size-2.5 shrink-0 rounded-sm bg-[#0F4C3A]" aria-hidden="true" />
-        <span className="font-mono text-sm font-bold tracking-[0.18em] text-[#111827] uppercase">
+    <aside className="relative z-20 hidden border-r border-white/80 bg-white/90 shadow-[4px_0_32px_-16px_rgba(15,23,42,0.08)] backdrop-blur-md md:flex md:w-64 md:shrink-0 md:flex-col">
+      <div className="flex h-16 items-center gap-2.5 border-b border-zinc-100 px-5">
+        <span className="size-2.5 shrink-0 rounded-full bg-[#10B981]" aria-hidden="true" />
+        <span className="font-mono text-sm font-bold tracking-[0.2em] text-zinc-900 uppercase">
           Billzy
         </span>
       </div>
 
-      <nav className="flex-1 space-y-1 p-3" aria-label="Primary navigation">
+      <nav className="flex-1 space-y-1.5 p-3.5" aria-label="Primary navigation">
         {PRIMARY_NAV_ITEMS.map((item) => {
           const active = isNavItemActive(pathname, item.href);
 
@@ -96,7 +96,7 @@ export function SidebarNav() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "mb-3 flex min-h-11 items-center gap-2.5 rounded-xl bg-[#0F4C3A] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0B3A2C]",
+                  "mt-2.5 mb-3 flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0F4C3A] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(15,76,58,0.45)] transition-all hover:bg-[#0B3A2C] active:scale-[0.97]",
                   active ? "ring-2 ring-[#0F4C3A]/25 ring-offset-2" : ""
                 )}
               >
@@ -111,17 +111,17 @@ export function SidebarNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "relative flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
+                "relative flex min-h-11 items-center gap-3 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
                 active
                   ? "font-semibold text-[#0F4C3A]"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-[#111827]"
+                  : "text-zinc-600 hover:bg-zinc-100/80 hover:text-zinc-900"
               )}
             >
               {active ? (
                 <motion.span
                   layoutId="sidebar-active-pill"
                   transition={prefersReduced ? { duration: 0 } : SNAPPY_SPRING}
-                  className="absolute inset-0 rounded-xl bg-[#ECFDF5]"
+                  className="absolute inset-0 rounded-full bg-emerald-50 shadow-[inset_0_0_0_1px_rgba(16,185,129,0.12)]"
                 />
               ) : null}
               <GlassIcon
@@ -137,21 +137,21 @@ export function SidebarNav() {
         })}
       </nav>
 
-      <div className="border-t border-[#E2E8F0] p-3">
+      <div className="border-t border-zinc-100 p-3.5">
         <Link
           href="/settings"
           className={cn(
-            "relative flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
+            "relative flex min-h-11 items-center gap-3 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
             isSettingsActive
               ? "font-semibold text-[#0F4C3A]"
-              : "text-slate-600 hover:bg-slate-50 hover:text-[#111827]"
+              : "text-zinc-600 hover:bg-zinc-100/80 hover:text-zinc-900"
           )}
         >
           {isSettingsActive ? (
             <motion.span
               layoutId="sidebar-active-pill"
               transition={prefersReduced ? { duration: 0 } : SNAPPY_SPRING}
-              className="absolute inset-0 rounded-xl bg-[#ECFDF5]"
+              className="absolute inset-0 rounded-full bg-emerald-50 shadow-[inset_0_0_0_1px_rgba(16,185,129,0.12)]"
             />
           ) : null}
           <GlassIcon

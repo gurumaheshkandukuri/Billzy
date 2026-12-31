@@ -134,7 +134,7 @@ function BillDetailContent({
   return (
     <div className="space-y-4">
       {/* Matte Thermal Paper Receipt Preview */}
-      <div className="space-y-3 rounded-lg border border-dashed border-zinc-300 bg-[#FAF9F6] p-4 text-sm">
+      <div className="space-y-3 rounded-[20px] border border-dashed border-zinc-300 bg-[#FAF9F6] p-4 text-sm shadow-xs">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="font-semibold text-[#111827]">
@@ -150,7 +150,7 @@ function BillDetailContent({
             ) : null}
           </div>
           <div className="mt-2 sm:mt-0 sm:text-right">
-            <span className="inline-flex items-center rounded bg-zinc-200/80 px-2 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
+            <span className="inline-flex items-center rounded-full bg-zinc-200/80 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
               #{bill.bill_number}
             </span>
             <p className="mt-1 text-xs text-[#52525B]">
@@ -176,7 +176,7 @@ function BillDetailContent({
         <div className="border-t border-dashed border-zinc-300" />
 
         {/* Itemized Breakdown */}
-        <div className="overflow-hidden rounded-md border border-[#E4E4E0] bg-white">
+        <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-900/[0.05]">
           <Table>
             <TableHeader>
               <TableRow className="border-[#E4E4E0] bg-zinc-50/70">
@@ -224,7 +224,7 @@ function BillDetailContent({
           <Button
             type="button"
             onClick={handleShareWhatsApp}
-            className="min-h-11 bg-[#16A34A] font-semibold text-white hover:bg-[#15803D]"
+            className="min-h-11 rounded-full bg-[#16A34A] font-semibold text-white transition-all hover:bg-[#15803D] active:scale-[0.97]"
           >
             <Send className="mr-2 size-4" />
             WhatsApp
@@ -232,7 +232,7 @@ function BillDetailContent({
           <Button
             type="button"
             onClick={handleShareSms}
-            className="min-h-11 bg-[#0369A1] font-semibold text-white hover:bg-[#075985]"
+            className="min-h-11 rounded-full bg-[#0369A1] font-semibold text-white transition-all hover:bg-[#075985] active:scale-[0.97]"
           >
             <MessageSquare className="mr-2 size-4" />
             SMS
@@ -241,7 +241,7 @@ function BillDetailContent({
             type="button"
             variant="default"
             onClick={handleShareBoth}
-            className="min-h-11 bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3B2D]"
+            className="min-h-11 rounded-full bg-[#0F4C3A] font-semibold text-white shadow-[0_8px_20px_-6px_rgba(15,76,58,0.45)] transition-all hover:bg-[#0B3B2D] active:scale-[0.97]"
           >
             <Share2 className="mr-2 size-4" />
             Share Both
@@ -263,7 +263,7 @@ export function BillDetailDialog({
 }: BillDetailDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white text-[#111827] sm:max-w-xl">
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-[28px] border border-white/90 bg-white text-[#111827] shadow-[0_24px_56px_-18px_rgba(15,23,42,0.18)] sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="font-bold text-[#111827]">
             {bill ? `Bill #${bill.bill_number} Details` : "Bill Details"}
@@ -281,7 +281,7 @@ export function BillDetailDialog({
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
-            className="border-[#E4E4E0]"
+            className="min-h-11 rounded-full border-slate-200 px-6 transition-transform active:scale-[0.97]"
           >
             Close
           </Button>

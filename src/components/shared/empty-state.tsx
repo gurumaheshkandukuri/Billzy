@@ -20,17 +20,19 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[#E4E4E0] bg-white p-8 text-center",
+        "soft-card flex flex-col items-center justify-center gap-3.5 rounded-[24px] p-8 text-center",
         className
       )}
     >
-      <div className="flex size-10 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600">
+      <div className="flex size-12 items-center justify-center rounded-full bg-emerald-50 text-[#0F4C3A] ring-1 ring-emerald-500/15">
         <Icon className="size-5" />
       </div>
       <div className="space-y-1">
-        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+        <h3 className="text-base font-semibold text-zinc-900">{title}</h3>
         {description ? (
-          <p className="max-w-sm text-sm text-muted-foreground">{description}</p>
+          <p className="max-w-sm text-sm leading-relaxed text-zinc-500">
+            {description}
+          </p>
         ) : null}
       </div>
       {action ? <div className="pt-1">{action}</div> : null}

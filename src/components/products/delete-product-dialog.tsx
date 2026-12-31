@@ -50,9 +50,9 @@ export function DeleteProductDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="rounded-[28px] border border-white/90 bg-white shadow-[0_24px_56px_-18px_rgba(15,23,42,0.18)] sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{t("deleteConfirmTitle")}</DialogTitle>
+          <DialogTitle className="font-bold text-[#111827]">{t("deleteConfirmTitle")}</DialogTitle>
           <DialogDescription>
             {product
               ? t("deleteConfirmDescription", { name: product.name })
@@ -66,6 +66,7 @@ export function DeleteProductDialog({
             variant="outline"
             onClick={() => onOpenChange(false)}
             disabled={isPending}
+            className="min-h-11 rounded-full border-slate-200 px-5 transition-transform active:scale-[0.97]"
           >
             {t("cancel")}
           </Button>
@@ -74,6 +75,7 @@ export function DeleteProductDialog({
             variant="destructive"
             onClick={handleConfirmDelete}
             disabled={isPending}
+            className="min-h-11 rounded-full px-6 transition-transform active:scale-[0.97]"
           >
             {isPending ? (
               <>

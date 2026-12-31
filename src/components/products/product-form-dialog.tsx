@@ -73,9 +73,9 @@ export function ProductFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="rounded-[28px] border border-white/90 bg-white shadow-[0_24px_56px_-18px_rgba(15,23,42,0.18)] sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>
+          <DialogTitle className="font-bold text-[#111827]">
             {isEditing ? t("editProduct") : t("addProduct")}
           </DialogTitle>
         </DialogHeader>
@@ -84,7 +84,7 @@ export function ProductFormDialog({
           {formError ? (
             <div
               role="alert"
-              className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+              className="rounded-2xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-sm text-destructive"
             >
               {formError}
             </div>
@@ -101,6 +101,7 @@ export function ProductFormDialog({
               onChange={(e) => setName(e.target.value)}
               aria-invalid={Boolean(fieldErrors.name?.length)}
               disabled={isPending}
+              className="h-11 rounded-2xl bg-slate-50/70 focus-visible:bg-white"
             />
             {fieldErrors.name?.[0] ? (
               <p className="text-xs text-destructive">{fieldErrors.name[0]}</p>
@@ -121,6 +122,7 @@ export function ProductFormDialog({
               onChange={(e) => setPrice(e.target.value)}
               aria-invalid={Boolean(fieldErrors.price?.length)}
               disabled={isPending}
+              className="h-11 rounded-2xl bg-slate-50/70 focus-visible:bg-white"
             />
             {fieldErrors.price?.[0] ? (
               <p className="text-xs text-destructive">{fieldErrors.price[0]}</p>
@@ -133,10 +135,15 @@ export function ProductFormDialog({
               variant="outline"
               onClick={() => onOpenChange(false)}
               disabled={isPending}
+              className="min-h-11 rounded-full border-slate-200 px-5 transition-transform active:scale-[0.97]"
             >
               {t("cancel")}
             </Button>
-            <Button type="submit" disabled={isPending}>
+            <Button
+              type="submit"
+              disabled={isPending}
+              className="min-h-11 rounded-full bg-[#0F4C3A] px-6 font-semibold text-white shadow-[0_8px_20px_-6px_rgba(15,76,58,0.45)] transition-all hover:bg-[#0B3A2C] active:scale-[0.97]"
+            >
               {isPending ? (
                 <>
                   <Loader2 className="mr-2 size-4 animate-spin" />

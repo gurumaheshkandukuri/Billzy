@@ -90,23 +90,27 @@ function CustomerHistoryContent({ customerId }: { customerId: string }) {
   }
 
   return (
-    <div className="rounded-md border border-border">
+    <div className="overflow-hidden rounded-[20px] bg-white ring-1 ring-slate-900/[0.05]">
       <Table>
         <TableHeader>
-          <TableRow>
-            <TableHead>Bill No.</TableHead>
-            <TableHead>Date</TableHead>
-            <TableHead className="text-right">Total</TableHead>
+          <TableRow className="border-slate-100 bg-slate-50/70">
+            <TableHead className="font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">Bill No.</TableHead>
+            <TableHead className="font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">Date</TableHead>
+            <TableHead className="text-right font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">Total</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {bills.map((bill) => (
-            <TableRow key={bill.id}>
-              <TableCell className="font-medium">#{bill.bill_number}</TableCell>
-              <TableCell className="text-muted-foreground">
+            <TableRow key={bill.id} className="border-slate-100">
+              <TableCell>
+                <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#0F4C3A] ring-1 ring-emerald-500/15 tabular-nums">
+                  #{bill.bill_number}
+                </span>
+              </TableCell>
+              <TableCell className="text-slate-600">
                 {formatBillDate(bill.created_at)}
               </TableCell>
-              <TableCell className="text-right font-medium tabular-nums">
+              <TableCell className="text-right font-mono font-bold text-[#059669] tabular-nums">
                 {formatCurrency(bill.total_amount)}
               </TableCell>
             </TableRow>
@@ -124,9 +128,9 @@ export function CustomerHistoryDialog({
 }: CustomerHistoryDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="rounded-[28px] border border-white/90 bg-white shadow-[0_24px_56px_-18px_rgba(15,23,42,0.18)] sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>
+          <DialogTitle className="font-bold text-[#111827]">
             {customer ? `${customer.name} — Billing History` : "Billing History"}
           </DialogTitle>
           <DialogDescription>
@@ -143,7 +147,11 @@ export function CustomerHistoryDialog({
         </div>
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+          <Button
+            variant="outline"
+            className="min-h-11 rounded-full border-slate-200 px-6 transition-transform active:scale-[0.97]"
+            onClick={() => onOpenChange(false)}
+          >
             Close
           </Button>
         </DialogFooter>

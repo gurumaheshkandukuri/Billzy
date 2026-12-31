@@ -89,11 +89,11 @@ export function BusinessSettingsForm({
         </p>
       </div>
 
-      <Card className="max-w-2xl rounded-2xl border border-[#E2E8F0] bg-white">
+      <Card className="soft-card max-w-2xl rounded-[28px] border-0">
         <CardHeader>
-          <div className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-xl border border-emerald-200 bg-[#ECFDF5] text-[#0F4C3A]">
-              <Building2 className="size-4" />
+          <div className="flex items-center gap-3.5">
+            <div className="flex size-11 items-center justify-center rounded-full bg-emerald-50 text-[#0F4C3A] ring-1 ring-emerald-500/15">
+              <Building2 className="size-[18px]" />
             </div>
             <div>
               <CardTitle className="font-bold text-[#111827]">Business Profile</CardTitle>
@@ -114,7 +114,7 @@ export function BusinessSettingsForm({
                 value={email}
                 readOnly
                 disabled
-                className="bg-zinc-100 text-[#52525B]"
+                className="h-11 rounded-2xl bg-slate-100/90 text-[#52525B]"
               />
             </div>
 
@@ -127,6 +127,7 @@ export function BusinessSettingsForm({
                 placeholder="e.g. Sri Lakshmi General Store"
                 disabled={isSubmitting}
                 required
+                className="h-11 rounded-2xl bg-slate-50/70 focus-visible:bg-white"
               />
             </div>
 
@@ -140,6 +141,7 @@ export function BusinessSettingsForm({
                 placeholder="e.g. 9876543210"
                 disabled={isSubmitting}
                 required
+                className="h-11 rounded-2xl bg-slate-50/70 focus-visible:bg-white"
               />
             </div>
 
@@ -153,6 +155,7 @@ export function BusinessSettingsForm({
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="e.g. Main Road, Vijayawada"
                 disabled={isSubmitting}
+                className="h-11 rounded-2xl bg-slate-50/70 focus-visible:bg-white"
               />
             </div>
 
@@ -163,11 +166,11 @@ export function BusinessSettingsForm({
             ) : null}
           </CardContent>
 
-          <CardFooter className="border-t border-border pt-4">
+          <CardFooter className="border-t border-slate-100 pt-5">
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3A2C] sm:min-h-9 sm:w-auto"
+              className="min-h-11 w-full rounded-full bg-[#0F4C3A] px-7 font-semibold text-white shadow-[0_8px_20px_-6px_rgba(15,76,58,0.45)] transition-all hover:bg-[#0B3A2C] active:scale-[0.97] sm:w-auto"
             >
               {isSubmitting ? (
                 <>

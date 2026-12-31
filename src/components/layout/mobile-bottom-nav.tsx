@@ -20,10 +20,10 @@ export function MobileBottomNav() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E2E8F0] bg-white/95 backdrop-blur-sm md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/80 bg-white/90 shadow-[0_-10px_30px_-12px_rgba(15,23,42,0.1)] backdrop-blur-md md:hidden"
       aria-label="Mobile navigation"
     >
-      <div className="grid h-16 grid-cols-5 items-center px-1">
+      <div className="grid h-16 grid-cols-5 items-center px-1.5">
         {MOBILE_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = isNavItemActive(pathname, item.href);
@@ -38,7 +38,7 @@ export function MobileBottomNav() {
               >
                 <span
                   className={cn(
-                    "flex size-11 items-center justify-center rounded-xl bg-[#0F4C3A] text-white shadow-sm transition-colors hover:bg-[#0B3A2C]",
+                    "flex size-12 items-center justify-center rounded-full bg-[#0F4C3A] text-white shadow-[0_8px_20px_-6px_rgba(15,76,58,0.45)] transition-all hover:bg-[#0B3A2C] active:scale-[0.94]",
                     active ? "ring-2 ring-[#0F4C3A]/30 ring-offset-2" : ""
                   )}
                 >
@@ -53,23 +53,23 @@ export function MobileBottomNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "relative mx-0.5 flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-medium transition-colors",
+                "relative mx-0.5 flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[11px] font-medium transition-colors",
                 active
                   ? "font-semibold text-[#0F4C3A]"
-                  : "text-slate-500 hover:text-[#111827]"
+                  : "text-zinc-500 hover:text-zinc-900"
               )}
             >
               {active ? (
                 <motion.span
                   layoutId="mobile-nav-pill"
                   transition={prefersReduced ? { duration: 0 } : SNAPPY_SPRING}
-                  className="absolute top-0 h-0.5 w-8 rounded-full bg-[#0F4C3A]"
+                  className="absolute inset-0.5 rounded-full bg-emerald-50"
                 />
               ) : null}
               <Icon
                 className={cn(
                   "relative z-10 size-5 shrink-0",
-                  active ? "text-[#0F4C3A]" : "text-slate-500"
+                  active ? "text-[#0F4C3A]" : "text-zinc-500"
                 )}
               />
               <span className="relative z-10 truncate">{item.shortLabel}</span>

@@ -61,7 +61,7 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
         </div>
         <Button
           onClick={handleOpenAdd}
-          className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3A2C] sm:min-h-9 sm:w-auto"
+          className="min-h-11 w-full rounded-full bg-[#0F4C3A] px-6 font-semibold text-white shadow-[0_8px_20px_-6px_rgba(15,76,58,0.45)] transition-all hover:bg-[#0B3A2C] active:scale-[0.97] sm:w-auto"
         >
           <Plus className="mr-2 size-4" />
           {t("addProduct")}
@@ -71,7 +71,7 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
       {initialProducts.length > 0 ? (
         <div className="relative max-w-sm">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-400"
             aria-hidden="true"
           />
           <Input
@@ -80,7 +80,7 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t("searchPlaceholder")}
             aria-label={t("searchPlaceholder")}
-            className="pl-9"
+            className="soft-pill-input h-11 pr-4 pl-10 text-sm"
           />
         </div>
       ) : null}
@@ -91,7 +91,10 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
           title={t("emptyTitle")}
           description={t("emptyDescription")}
           action={
-            <Button onClick={handleOpenAdd}>
+            <Button
+              onClick={handleOpenAdd}
+              className="min-h-11 rounded-full bg-emerald-50 px-6 font-semibold text-[#0F4C3A] ring-1 ring-emerald-500/15 hover:bg-emerald-100 active:scale-[0.97]"
+            >
               <Plus className="mr-2 size-4" />
               {t("addProduct")}
             </Button>
@@ -101,15 +104,15 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
         <EmptyState icon={Search} title={t("noSearchResults")} />
       ) : (
         <>
-          <div className="hidden overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white md:block">
+          <div className="soft-card hidden overflow-hidden rounded-[24px] md:block">
             <Table>
               <TableHeader>
-                <TableRow className="border-[#E2E8F0] bg-slate-50/80 hover:bg-slate-50/80">
-                  <TableHead className="font-mono text-[11px] uppercase text-slate-500">{t("productName")}</TableHead>
-                  <TableHead className="text-right font-mono text-[11px] uppercase text-slate-500">
+                <TableRow className="border-slate-100 bg-slate-50/70 hover:bg-slate-50/70">
+                  <TableHead className="font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">{t("productName")}</TableHead>
+                  <TableHead className="text-right font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">
                     {t("unitPrice")}
                   </TableHead>
-                  <TableHead className="w-[140px] text-right font-mono text-[11px] uppercase text-slate-500">
+                  <TableHead className="w-[140px] text-right font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">
                     {t("actions")}
                   </TableHead>
                 </TableRow>
@@ -118,7 +121,7 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
                 {filteredProducts.map((product) => (
                   <TableRow
                     key={product.id}
-                    className="border-[#E2E8F0] hover:bg-slate-50"
+                    className="border-slate-100 hover:bg-slate-50/80"
                   >
                     <TableCell className="font-semibold text-[#111827]">
                       {product.name}
@@ -131,6 +134,7 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
                         <Button
                           variant="outline"
                           size="icon-sm"
+                          className="rounded-full bg-white transition-transform active:scale-[0.94]"
                           onClick={() => handleOpenEdit(product)}
                           aria-label={`${t("editProduct")}: ${product.name}`}
                         >
@@ -139,6 +143,7 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
                         <Button
                           variant="destructive"
                           size="icon-sm"
+                          className="rounded-full transition-transform active:scale-[0.94]"
                           onClick={() => setDeletingProduct(product)}
                           aria-label={`${t("deleteProduct")}: ${product.name}`}
                         >
@@ -156,7 +161,7 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
             {filteredProducts.map((product) => (
               <div
                 key={product.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-4"
+                className="soft-card flex items-center justify-between gap-3 rounded-[24px] p-4"
               >
                 <div className="min-w-0 space-y-1">
                   <p className="truncate font-semibold text-[#111827]">
@@ -170,6 +175,7 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
                   <Button
                     variant="outline"
                     size="icon-sm"
+                    className="size-10 rounded-full bg-white transition-transform active:scale-[0.94]"
                     onClick={() => handleOpenEdit(product)}
                     aria-label={`${t("editProduct")}: ${product.name}`}
                   >
@@ -178,6 +184,7 @@ export function ProductsManager({ initialProducts }: ProductsManagerProps) {
                   <Button
                     variant="destructive"
                     size="icon-sm"
+                    className="size-10 rounded-full transition-transform active:scale-[0.94]"
                     onClick={() => setDeletingProduct(product)}
                     aria-label={`${t("deleteProduct")}: ${product.name}`}
                   >

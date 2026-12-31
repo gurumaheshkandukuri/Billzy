@@ -81,21 +81,21 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
 
         <Button
           onClick={handleOpenCreate}
-          className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3A2C] sm:min-h-9 sm:w-auto"
+          className="min-h-11 w-full rounded-full bg-[#0F4C3A] px-6 font-semibold text-white shadow-[0_8px_20px_-6px_rgba(15,76,58,0.45)] transition-all hover:bg-[#0B3A2C] active:scale-[0.97] sm:w-auto"
         >
           <Plus className="mr-2 size-4" />
           Add Customer
         </Button>
       </div>
 
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+      <div className="relative max-w-md">
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
         <Input
           type="search"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search by customer name or mobile number..."
-          className="pl-9"
+          className="soft-pill-input h-11 pr-4 pl-10 text-sm"
           aria-label="Search customers"
         />
       </div>
@@ -106,7 +106,10 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
           title="No customers yet"
           description="Add your first customer to speed up billing and track their purchase history."
           action={
-            <Button onClick={handleOpenCreate}>
+            <Button
+              onClick={handleOpenCreate}
+              className="min-h-11 rounded-full bg-emerald-50 px-6 font-semibold text-[#0F4C3A] ring-1 ring-emerald-500/15 hover:bg-emerald-100 active:scale-[0.97]"
+            >
               <Plus className="mr-2 size-4" />
               Add Customer
             </Button>
@@ -121,13 +124,13 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
       ) : (
         <>
           {/* Desktop Table */}
-          <div className="hidden overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white md:block">
+          <div className="soft-card hidden overflow-hidden rounded-[24px] md:block">
             <Table>
               <TableHeader>
-                <TableRow className="border-[#E2E8F0] bg-slate-50/80 hover:bg-slate-50/80">
-                  <TableHead className="font-mono text-[11px] uppercase text-slate-500">Customer Name</TableHead>
-                  <TableHead className="font-mono text-[11px] uppercase text-slate-500">Mobile Number</TableHead>
-                  <TableHead className="text-right font-mono text-[11px] uppercase text-slate-500">
+                <TableRow className="border-slate-100 bg-slate-50/70 hover:bg-slate-50/70">
+                  <TableHead className="font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">Customer Name</TableHead>
+                  <TableHead className="font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">Mobile Number</TableHead>
+                  <TableHead className="text-right font-mono text-[11px] uppercase tracking-[0.06em] text-slate-400">
                     Actions
                   </TableHead>
                 </TableRow>
@@ -136,7 +139,7 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
                 {filteredCustomers.map((customer) => (
                   <TableRow
                     key={customer.id}
-                    className="border-[#E2E8F0] hover:bg-slate-50"
+                    className="border-slate-100 hover:bg-slate-50/80"
                   >
                     <TableCell className="font-semibold text-[#111827]">
                       {customer.name}
@@ -149,6 +152,7 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
                         <Button
                           variant="outline"
                           size="sm"
+                          className="rounded-full bg-white transition-transform active:scale-[0.97]"
                           onClick={() => setHistoryCustomer(customer)}
                         >
                           <Receipt className="mr-1.5 size-3.5 text-slate-500" />
@@ -157,6 +161,7 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
                         <Button
                           variant="outline"
                           size="sm"
+                          className="rounded-full bg-white transition-transform active:scale-[0.97]"
                           onClick={() => handleOpenEdit(customer)}
                         >
                           <Pencil className="mr-1.5 size-3.5 text-slate-500" />
@@ -173,7 +178,7 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
           {/* Mobile Cards */}
           <div className="space-y-3 md:hidden">
             {filteredCustomers.map((customer) => (
-              <div key={customer.id} className="rounded-2xl border border-[#E2E8F0] bg-white p-4">
+              <div key={customer.id} className="soft-card rounded-[24px] p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 space-y-0.5">
                     <p className="truncate text-sm font-semibold text-[#111827]">
@@ -189,7 +194,7 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="flex-1"
+                    className="min-h-11 flex-1 rounded-full bg-white transition-transform active:scale-[0.97]"
                     onClick={() => setHistoryCustomer(customer)}
                   >
                     <Receipt className="mr-1.5 size-3.5 text-slate-500" />
@@ -198,7 +203,7 @@ export function CustomerManager({ initialCustomers }: CustomerManagerProps) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="flex-1"
+                    className="min-h-11 flex-1 rounded-full bg-white transition-transform active:scale-[0.97]"
                     onClick={() => handleOpenEdit(customer)}
                   >
                     <Pencil className="mr-1.5 size-3.5 text-slate-500" />

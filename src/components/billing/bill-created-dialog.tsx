@@ -80,10 +80,10 @@ export function BillCreatedDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white text-[#111827] sm:max-w-md">
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-[28px] border border-white/90 bg-white text-[#111827] shadow-[0_24px_56px_-18px_rgba(15,23,42,0.18)] sm:max-w-md">
         <DialogHeader className="space-y-2">
           <div className="flex items-center gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-[#ECFDF5] text-[#059669]">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-[#059669] ring-1 ring-emerald-500/20">
               <CheckCircle2 className="size-5" />
             </div>
             <div>
@@ -98,7 +98,7 @@ export function BillCreatedDialog({
         </DialogHeader>
 
         {/* Matte Thermal Paper Receipt Preview */}
-        <div className="space-y-3 rounded-md border border-dashed border-zinc-300 bg-[#FAF9F6] p-4 text-sm text-zinc-900 shadow-xs">
+        <div className="space-y-3 rounded-[20px] border border-dashed border-zinc-300 bg-[#FAF9F6] p-4 text-sm text-zinc-900 shadow-xs">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="truncate font-semibold text-[#111827]">
@@ -108,7 +108,7 @@ export function BillCreatedDialog({
                 Ph: {business.phone}
               </p>
             </div>
-            <span className="inline-flex shrink-0 items-center rounded bg-zinc-200/80 px-2 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
+            <span className="inline-flex shrink-0 items-center rounded-full bg-zinc-200/80 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
               #{bill.bill_number}
             </span>
           </div>
@@ -152,7 +152,7 @@ export function BillCreatedDialog({
 
           <div className="flex items-center justify-between text-base font-bold">
             <span className="text-[#111827]">{t("totalLabel")}</span>
-            <span className="font-mono text-[#059669] tabular-nums">
+            <span className="font-mono tracking-[-0.02em] text-[#059669] tabular-nums">
               {formatCurrency(bill.total_amount, currencySymbol)}
             </span>
           </div>
@@ -166,7 +166,7 @@ export function BillCreatedDialog({
               rel="noopener noreferrer"
               className={cn(
                 buttonVariants({ variant: "default" }),
-                "min-h-11 w-full bg-[#16A34A] font-semibold text-white hover:bg-[#15803D]"
+                "min-h-11 w-full rounded-full bg-[#16A34A] font-semibold text-white transition-all hover:bg-[#15803D] active:scale-[0.97]"
               )}
             >
               <MessageSquare className="mr-2 size-4" />
@@ -176,7 +176,7 @@ export function BillCreatedDialog({
               href={smsUrl}
               className={cn(
                 buttonVariants({ variant: "default" }),
-                "min-h-11 w-full bg-[#0369A1] font-semibold text-white hover:bg-[#075985]"
+                "min-h-11 w-full rounded-full bg-[#0369A1] font-semibold text-white transition-all hover:bg-[#075985] active:scale-[0.97]"
               )}
             >
               <Smartphone className="mr-2 size-4" />
@@ -187,7 +187,7 @@ export function BillCreatedDialog({
           <Button
             type="button"
             variant="default"
-            className="min-h-11 w-full bg-[#0F4C3A] font-semibold text-white hover:bg-[#0B3B2D]"
+            className="min-h-11 w-full rounded-full bg-[#0F4C3A] font-semibold text-white shadow-[0_8px_20px_-6px_rgba(15,76,58,0.45)] transition-all hover:bg-[#0B3B2D] active:scale-[0.97]"
             onClick={handleShareBoth}
           >
             <Share2 className="mr-2 size-4" />
@@ -203,7 +203,7 @@ export function BillCreatedDialog({
           <Button
             type="button"
             variant="outline"
-            className="min-h-11 w-full border-[#E4E4E0]"
+            className="min-h-11 w-full rounded-full border-slate-200 transition-transform active:scale-[0.97]"
             onClick={onCreateAnother}
           >
             <Plus className="mr-2 size-4" />

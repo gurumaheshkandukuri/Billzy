@@ -95,6 +95,7 @@ function CustomerFormFields({
           autoComplete="name"
           disabled={isSubmitting}
           required
+          className="h-11 rounded-2xl bg-slate-50/70 focus-visible:bg-white"
         />
       </div>
 
@@ -109,6 +110,7 @@ function CustomerFormFields({
           autoComplete="tel"
           disabled={isSubmitting}
           required
+          className="h-11 rounded-2xl bg-slate-50/70 focus-visible:bg-white"
         />
       </div>
 
@@ -118,16 +120,21 @@ function CustomerFormFields({
         </p>
       ) : null}
 
-      <DialogFooter className="gap-2 sm:gap-0">
+      <DialogFooter className="gap-2 pt-1">
         <Button
           type="button"
           variant="outline"
           onClick={() => onOpenChange(false)}
           disabled={isSubmitting}
+          className="min-h-11 rounded-full border-slate-200 px-5 transition-transform active:scale-[0.97]"
         >
           Cancel
         </Button>
-        <Button type="submit" disabled={isSubmitting}>
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          className="min-h-11 rounded-full bg-[#0F4C3A] px-6 font-semibold text-white shadow-[0_8px_20px_-6px_rgba(15,76,58,0.45)] transition-all hover:bg-[#0B3A2C] active:scale-[0.97]"
+        >
           {isSubmitting ? (
             <>
               <Loader2 className="mr-2 size-4 animate-spin" />
@@ -154,9 +161,9 @@ export function CustomerFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="rounded-[28px] border border-white/90 bg-white shadow-[0_24px_56px_-18px_rgba(15,23,42,0.18)] sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{isEdit ? "Edit Customer" : "Add Customer"}</DialogTitle>
+          <DialogTitle className="font-bold text-[#111827]">{isEdit ? "Edit Customer" : "Add Customer"}</DialogTitle>
           <DialogDescription>
             {isEdit
               ? "Update customer name or mobile number."

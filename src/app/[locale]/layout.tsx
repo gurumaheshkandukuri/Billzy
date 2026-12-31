@@ -49,9 +49,9 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#071A15] text-[#F4F4F5] selection:bg-[#F59E0B]/30 selection:text-[#F4F4F5]">
+      <body className="min-h-full flex flex-col bg-[#F4F6F8] text-[#111827] selection:bg-[#10B981]/20 selection:text-[#0F4C3A]">
         <NextIntlClientProvider messages={messages}>
           <PortalTransitionProvider>{children}</PortalTransitionProvider>
         </NextIntlClientProvider>
