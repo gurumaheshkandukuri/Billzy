@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { LogOut, Settings } from "lucide-react";
+import { BillzyLogo } from "@/components/shared/billzy-logo";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -30,7 +31,7 @@ export function TopHeader({ businessName }: TopHeaderProps) {
   return (
     <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-white/80 bg-[#F4F6F8]/80 px-4 backdrop-blur-md md:px-6">
       <div className="flex min-w-0 items-center gap-2.5">
-        <span className="size-2.5 shrink-0 rounded-full bg-[#10B981] md:hidden" aria-hidden="true" />
+        <BillzyLogo variant="nav" tone="light" iconOnly className="md:hidden" />
         <div className="min-w-0">
           <p className="truncate text-sm font-bold text-zinc-900 md:text-base">
             {businessName}

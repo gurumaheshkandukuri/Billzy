@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ArrowLeft, Loader2, MessageSquare, Minus, Plus, Smartphone } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { BillzyLogo } from "@/components/shared/billzy-logo";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { usePortalTransition } from "@/components/shared/portal-transition";
 import { Link } from "@/i18n/navigation";
@@ -271,12 +272,11 @@ export function AuthPortal({ initialMode }: AuthPortalProps) {
             )}
           >
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2.5">
-                <span className="size-3 bg-[#10B981]" aria-hidden="true" />
-                <span className="font-mono text-xs font-bold tracking-[0.2em] uppercase text-white">
-                  {tCommon("appName")}
-                </span>
-              </div>
+              <BillzyLogo
+                variant="nav"
+                tone="dark"
+                label={tCommon("appName")}
+              />
 
               <AnimatePresence mode="wait">
                 <motion.div

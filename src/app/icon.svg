@@ -1,0 +1,32 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="billzy-badge-clip">
+      <path d="M9 1 H22.4 L31 9.6 V23 C31 27.4183 27.4183 31 23 31 H9 C4.58172 31 1 27.4183 1 23 V9 C1 4.58172 4.58172 1 9 1 Z" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#billzy-badge-clip)">
+    <rect x="0" y="0" width="32" height="32" fill="#0F4C3A" />
+    <circle cx="6" cy="4" r="14" fill="#10B981" fill-opacity="0.2" />
+    <path d="M22.4 1 V9.6 H31 Z" fill="#10B981" fill-opacity="0.3" />
+  </g>
+  <path
+    d="M9 1 H22.4 L31 9.6 V23 C31 27.4183 27.4183 31 23 31 H9 C4.58172 31 1 27.4183 1 23 V9 C1 4.58172 4.58172 1 9 1 Z"
+    stroke="#10B981"
+    stroke-opacity="0.35"
+    stroke-width="1.2"
+  />
+  <path
+    d="M10.25 8.75 H15.8 C18.15 8.75 19.75 10.1 19.75 12.15 C19.75 14.2 18.15 15.55 15.8 15.55 H10.25 M10.25 8.75 V23.25 H13.6"
+    stroke="#FFFFFF"
+    stroke-width="2.65"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M14.2 19.9 L17.35 23.05 L23.5 16.4"
+    stroke="#10B981"
+    stroke-width="2.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

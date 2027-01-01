@@ -9,6 +9,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+import { BillzyLogo } from "@/components/shared/billzy-logo";
 import { GlassIcon, type GlassIconName } from "@/components/shared/glass-icon";
 import { SNAPPY_SPRING } from "@/components/shared/motion";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -79,11 +80,8 @@ export function SidebarNav() {
 
   return (
     <aside className="relative z-20 hidden border-r border-white/80 bg-white/90 shadow-[4px_0_32px_-16px_rgba(15,23,42,0.08)] backdrop-blur-md md:flex md:w-64 md:shrink-0 md:flex-col">
-      <div className="flex h-16 items-center gap-2.5 border-b border-zinc-100 px-5">
-        <span className="size-2.5 shrink-0 rounded-full bg-[#10B981]" aria-hidden="true" />
-        <span className="font-mono text-sm font-bold tracking-[0.2em] text-zinc-900 uppercase">
-          Billzy
-        </span>
+      <div className="flex h-16 items-center border-b border-zinc-100 px-5">
+        <BillzyLogo variant="nav" tone="light" label="Billzy" />
       </div>
 
       <nav className="flex-1 space-y-1.5 p-3.5" aria-label="Primary navigation">

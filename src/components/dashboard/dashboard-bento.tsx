@@ -12,6 +12,7 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
+import { BillzyLogo } from "@/components/shared/billzy-logo";
 import { AnimatedCounter } from "@/components/shared/motion";
 import { Link } from "@/i18n/navigation";
 import type { DashboardData } from "@/lib/actions/dashboard";
@@ -285,15 +286,11 @@ export function DashboardBento({
         >
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-2.5">
-                <span
-                  className="size-2.5 rounded-full bg-[#10B981] shadow-[0_0_0_3px_rgba(16,185,129,0.25)]"
-                  aria-hidden="true"
-                />
-                <span className="font-mono text-xs font-bold tracking-[0.2em] text-white uppercase">
-                  {labels.appName}
-                </span>
-              </div>
+              <BillzyLogo
+                variant="nav"
+                tone="dark"
+                label={labels.appName}
+              />
 
               <span className="rounded-full bg-white/12 px-3 py-1 text-[11px] font-semibold text-emerald-100 ring-1 ring-white/15 tabular-nums">
                 {labels.setupDoneLabel}

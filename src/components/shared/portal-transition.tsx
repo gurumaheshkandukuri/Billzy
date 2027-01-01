@@ -435,8 +435,8 @@ export function PortalTransitionProvider({
         >
           <BillzyLogo
             variant="nav"
+            tone={markDark ? "dark" : "light"}
             accentColor={markDark ? "#F59E0B" : "#10B981"}
-            className={markDark ? "[&_span:last-child]:text-[#F4F4F5]" : "[&_span:last-child]:text-[#0F4C3A]"}
           />
           <span className="h-0.5 w-20 overflow-hidden rounded-full bg-current/15">
             <span
