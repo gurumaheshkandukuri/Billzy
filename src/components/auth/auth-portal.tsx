@@ -272,11 +272,7 @@ export function AuthPortal({ initialMode }: AuthPortalProps) {
             )}
           >
             <div className="space-y-4">
-              <BillzyLogo
-                variant="nav"
-                tone="dark"
-                label={tCommon("appName")}
-              />
+              <BillzyLogo variant="nav" tone="dark" />
 
               <AnimatePresence mode="wait">
                 <motion.div

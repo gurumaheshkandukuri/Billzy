@@ -2,6 +2,7 @@
 
 import { CheckCircle2, MessageSquare, Plus, Share2, Smartphone } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { BillzyLogo } from "@/components/shared/billzy-logo";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
@@ -99,18 +100,23 @@ export function BillCreatedDialog({
 
         {/* Matte Thermal Paper Receipt Preview */}
         <div className="space-y-3 rounded-[20px] border border-dashed border-zinc-300 bg-[#FAF9F6] p-4 text-sm text-zinc-900 shadow-xs">
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <p className="truncate font-semibold text-[#111827]">
-                {business.business_name}
-              </p>
-              <p className="font-mono text-xs text-[#52525B] tabular-nums">
-                Ph: {business.phone}
-              </p>
-            </div>
+          <div className="flex items-center justify-between gap-2 pb-1">
+            <BillzyLogo
+              variant="nav"
+              tone="light"
+              className="gap-1.5 [&_span]:text-[15px] [&_svg]:h-5"
+            />
             <span className="inline-flex shrink-0 items-center rounded-full bg-zinc-200/80 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
               #{bill.bill_number}
             </span>
+          </div>
+          <div className="min-w-0">
+            <p className="truncate font-semibold text-[#111827]">
+              {business.business_name}
+            </p>
+            <p className="font-mono text-xs text-[#52525B] tabular-nums">
+              Ph: {business.phone}
+            </p>
           </div>
 
           <div className="border-t border-dashed border-zinc-300" />

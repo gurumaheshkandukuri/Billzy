@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { MessageSquare, Send, Share2 } from "lucide-react";
 import { useLocale } from "next-intl";
+import { BillzyLogo } from "@/components/shared/billzy-logo";
 import { LoadingState } from "@/components/shared/loading-state";
 import { Button } from "@/components/ui/button";
 import {
@@ -142,6 +143,16 @@ function BillDetailContent({
     <div className="space-y-4">
       {/* Matte Thermal Paper Receipt Preview */}
       <div className="space-y-3 rounded-[20px] border border-dashed border-zinc-300 bg-[#FAF9F6] p-4 text-sm shadow-xs">
+        <div className="flex items-center justify-between gap-2 pb-1">
+          <BillzyLogo
+            variant="nav"
+            tone="light"
+            className="gap-1.5 [&_span]:text-[15px] [&_svg]:h-5"
+          />
+          <span className="inline-flex items-center rounded-full bg-zinc-200/80 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
+            #{bill.bill_number}
+          </span>
+        </div>
         <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="font-semibold text-[#111827]">
@@ -156,14 +167,9 @@ function BillDetailContent({
               <p className="text-xs text-[#52525B]">{business.address}</p>
             ) : null}
           </div>
-          <div className="mt-2 sm:mt-0 sm:text-right">
-            <span className="inline-flex items-center rounded-full bg-zinc-200/80 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#111827] tabular-nums">
-              #{bill.bill_number}
-            </span>
-            <p className="mt-1 text-xs text-[#52525B]">
-              {formatBillDate(bill.created_at, locale)}
-            </p>
-          </div>
+          <p className="mt-1 text-xs text-[#52525B] sm:mt-0 sm:text-right">
+            {formatBillDate(bill.created_at, locale)}
+          </p>
         </div>
 
         <div className="border-t border-dashed border-zinc-300" />

@@ -117,7 +117,6 @@ const formatInr = (value: number) =>
   })}`;
 
 export function WelcomeChapters() {
-  const tCommon = useTranslations("common");
   const tWelcome = useTranslations("welcome");
   const t = useTranslations("welcome.chapters");
   const { navigateWithWipe } = usePortalTransition();
@@ -636,8 +635,7 @@ export function WelcomeChapters() {
             <BillzyLogo
               ref={navLogoRef}
               variant="nav"
-              label={tCommon("appName")}
-              accentColor={activeTheme.accent}
+              tone="dark"
             />
           </button>
 
@@ -769,9 +767,8 @@ export function WelcomeChapters() {
         <div className="py-1">
           <BillzyLogo
             ref={heroLogoRef}
-            variant="hero"
-            label={tCommon("appName")}
-            accentColor="#10B981"
+            variant="full"
+            tone="dark"
           />
         </div>
 

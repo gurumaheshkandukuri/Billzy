@@ -31,7 +31,7 @@ export function TopHeader({ businessName }: TopHeaderProps) {
   return (
     <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-white/80 bg-[#F4F6F8]/80 px-4 backdrop-blur-md md:px-6">
       <div className="flex min-w-0 items-center gap-2.5">
-        <BillzyLogo variant="nav" tone="light" iconOnly className="md:hidden" />
+        <BillzyLogo variant="icon" tone="light" className="md:hidden [&_svg]:size-7" />
         <div className="min-w-0">
           <p className="truncate text-sm font-bold text-zinc-900 md:text-base">
             {businessName}

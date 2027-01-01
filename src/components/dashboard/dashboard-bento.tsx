@@ -286,11 +286,7 @@ export function DashboardBento({
         >
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-3">
-              <BillzyLogo
-                variant="nav"
-                tone="dark"
-                label={labels.appName}
-              />
+              <BillzyLogo variant="nav" tone="dark" />
 
               <span className="rounded-full bg-white/12 px-3 py-1 text-[11px] font-semibold text-emerald-100 ring-1 ring-white/15 tabular-nums">
                 {labels.setupDoneLabel}

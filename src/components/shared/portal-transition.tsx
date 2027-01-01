@@ -434,9 +434,9 @@ export function PortalTransitionProvider({
           }}
         >
           <BillzyLogo
-            variant="nav"
+            variant="icon"
             tone={markDark ? "dark" : "light"}
-            accentColor={markDark ? "#F59E0B" : "#10B981"}
+            className="[&_svg]:size-12"
           />
           <span className="h-0.5 w-20 overflow-hidden rounded-full bg-current/15">
             <span

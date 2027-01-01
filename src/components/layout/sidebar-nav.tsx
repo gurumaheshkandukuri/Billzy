@@ -81,7 +81,7 @@ export function SidebarNav() {
   return (
     <aside className="relative z-20 hidden border-r border-white/80 bg-white/90 shadow-[4px_0_32px_-16px_rgba(15,23,42,0.08)] backdrop-blur-md md:flex md:w-64 md:shrink-0 md:flex-col">
       <div className="flex h-16 items-center border-b border-zinc-100 px-5">
-        <BillzyLogo variant="nav" tone="light" label="Billzy" />
+        <BillzyLogo variant="nav" tone="light" />
       </div>
 
       <nav className="flex-1 space-y-1.5 p-3.5" aria-label="Primary navigation">
